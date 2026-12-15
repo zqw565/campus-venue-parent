@@ -7,7 +7,7 @@
 - `mvn compile`：6 个 Reactor 工程全部成功。
 - `mvn test`：18 个 JUnit 5 测试全部通过（覆盖 TC01～TC15，并额外覆盖预约保存失败补偿）。
 - `mvn clean package`：5 个可执行 Spring Boot JAR 全部生成。
-- 真实端到端联调：在 MySQL 8.0.34 + Nacos 2.3.2 环境完成 39/39 项检查，覆盖登录、发布、审核、预约、签到、完成、评价、统计、取消解锁与 50 并发原子锁定。
+- 真实端到端联调：在 MySQL 8.0.34 + Nacos 2.3.2 环境完成 68/68 项检查，覆盖登录、注册、用户启用/禁用、分类管理、场馆修改/审核拒绝/下架/删除、预约全链路、未完成评价拒绝、终态保护、统计聚合、真实 `@Scheduled` 自动取消过期预约与 50 并发原子锁定。
 - JMeter 5.6.3 实测：50 线程、5 秒 Ramp-Up、每线程 2 次循环，共 100 次请求；吞吐量 20.59 请求/s，平均响应 71.52 ms，P95 605.90 ms，错误率 0%。
 - 运行态冒烟测试：禁用 Nacos 注册并延迟数据库建连后，5 个 JAR 均成功启动，4 个业务服务的 Swagger/OpenAPI 端点返回 200。
 - Gateway 冒烟测试：健康检查 `UP`，6 条 `lb://` 路由正确加载，CORS 预检返回 200，全局日志过滤器正常输出。
@@ -577,7 +577,7 @@ POST http://localhost:8080/api/users/login
 
 ## Postman 联调验证顺序
 
-以下示例通过网关 `http://localhost:8080` 调用。Postman 中设置 `Content-Type: application/json`。
+以下示例通过网关 `http://localhost:8080` 调用。Postman 中设置 `Content-Type: application/json`。这些步骤可用于手工复现；本次自动化真实联调已通过 Gateway 执行 68 项检查，结果保存在 `runtime-logs/integration-results.json`。
 
 ### 第 1 步：验证默认账号登录
 

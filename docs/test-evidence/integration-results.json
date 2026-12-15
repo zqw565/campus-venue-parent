@@ -1,36 +1,36 @@
 {
-    "runId":  "20261215151934",
-    "executedAt":  "2026-12-15 15:20:30",
+    "runId":  "20261215172511",
+    "executedAt":  "2026-12-15 17:26:18",
     "gatewayUrl":  "http://127.0.0.1:8080",
     "nacosUrl":  "http://127.0.0.1:8848",
-    "checkCount":  39,
-    "passedCount":  39,
+    "checkCount":  68,
+    "passedCount":  68,
     "failedCount":  0,
     "records":  [
                     {
                         "name":  "启动 user-service :8081",
                         "passed":  true,
-                        "detail":  "PID=25896，/actuator/health=UP"
+                        "detail":  "PID=34764，/actuator/health=UP"
                     },
                     {
                         "name":  "启动 venue-service :8082",
                         "passed":  true,
-                        "detail":  "PID=17176，/actuator/health=UP"
+                        "detail":  "PID=20120，/actuator/health=UP"
                     },
                     {
                         "name":  "启动 reservation-service :8083",
                         "passed":  true,
-                        "detail":  "PID=38352，/actuator/health=UP"
+                        "detail":  "PID=37604，/actuator/health=UP"
                     },
                     {
                         "name":  "启动 feedback-service :8084",
                         "passed":  true,
-                        "detail":  "PID=31624，/actuator/health=UP"
+                        "detail":  "PID=38836，/actuator/health=UP"
                     },
                     {
                         "name":  "启动 gateway-service :8080",
                         "passed":  true,
-                        "detail":  "PID=9424，/actuator/health=UP"
+                        "detail":  "PID=30844，/actuator/health=UP"
                     },
                     {
                         "name":  "Nacos 注册 user-service",
@@ -100,7 +100,7 @@
                     {
                         "name":  "场馆状态为 LOCKED 且单号匹配",
                         "passed":  true,
-                        "detail":  "status=LOCKED, lockedNo=RSV2026121515202888899370A19"
+                        "detail":  "status=LOCKED, lockedNo=RSV202612151726038451A34A46D"
                     },
                     {
                         "name":  "同场馆不能重复预约",
@@ -198,9 +198,154 @@
                         "detail":  "status=AVAILABLE"
                     },
                     {
+                        "name":  "新增场馆分类",
+                        "passed":  true,
+                        "detail":  "categoryId=5"
+                    },
+                    {
+                        "name":  "查询分类包含新增分类",
+                        "passed":  true,
+                        "detail":  "categories=5"
+                    },
+                    {
+                        "name":  "注册禁用测试用户",
+                        "passed":  true,
+                        "detail":  "userId=5"
+                    },
+                    {
+                        "name":  "管理员禁用用户",
+                        "passed":  true,
+                        "detail":  "status=0"
+                    },
+                    {
+                        "name":  "禁用用户登录被拒绝",
+                        "passed":  true,
+                        "detail":  "code=403, message=账号已被禁用，请联系管理员"
+                    },
+                    {
+                        "name":  "禁用用户不能发布场馆",
+                        "passed":  true,
+                        "detail":  "code=403, message=发布者已被禁用"
+                    },
+                    {
+                        "name":  "禁用用户不能创建预约",
+                        "passed":  true,
+                        "detail":  "code=403, message=预约人已被禁用"
+                    },
+                    {
+                        "name":  "管理员重新启用用户后可登录",
+                        "passed":  true,
+                        "detail":  "status=1"
+                    },
+                    {
+                        "name":  "发布生命周期测试场馆",
+                        "passed":  true,
+                        "detail":  "venueId=5"
+                    },
+                    {
+                        "name":  "发布者修改待审核场馆",
+                        "passed":  true,
+                        "detail":  "name=场馆生命周期测试-20261215172511-已修改, fee=77.50"
+                    },
+                    {
+                        "name":  "非发布者修改场馆被拒绝",
+                        "passed":  true,
+                        "detail":  "code=403, message=仅场馆发布者或管理员可以执行该操作"
+                    },
+                    {
+                        "name":  "非管理员审核场馆被拒绝",
+                        "passed":  true,
+                        "detail":  "code=403, message=仅管理员可以审核场馆"
+                    },
+                    {
+                        "name":  "生命周期场馆审核通过",
+                        "passed":  true,
+                        "detail":  "status=AVAILABLE"
+                    },
+                    {
+                        "name":  "发布者下架 AVAILABLE 场馆",
+                        "passed":  true,
+                        "detail":  "status=OFFLINE"
+                    },
+                    {
+                        "name":  "已下架场馆不能重复下架",
+                        "passed":  true,
+                        "detail":  "code=409, message=仅 AVAILABLE 状态场馆可以下架"
+                    },
+                    {
+                        "name":  "发布者可修改已下架场馆并重新进入待审核",
+                        "passed":  true,
+                        "detail":  "status=PENDING_AUDIT"
+                    },
+                    {
+                        "name":  "管理员审核拒绝场馆",
+                        "passed":  true,
+                        "detail":  "status=OFFLINE"
+                    },
+                    {
+                        "name":  "发布者删除已下架场馆",
+                        "passed":  true,
+                        "detail":  "code=200"
+                    },
+                    {
+                        "name":  "删除后场馆详情返回不存在",
+                        "passed":  true,
+                        "detail":  "code=404, message=场馆不存在"
+                    },
+                    {
+                        "name":  "创建待审核测试预约",
+                        "passed":  true,
+                        "detail":  "reservationId=3"
+                    },
+                    {
+                        "name":  "未完成预约评价被拒绝（真实联调）",
+                        "passed":  true,
+                        "detail":  "code=409, message=仅已完成的预约可以评价"
+                    },
+                    {
+                        "name":  "非预约人取消预约被拒绝",
+                        "passed":  true,
+                        "detail":  "code=403, message=仅预约人或管理员可以执行该操作"
+                    },
+                    {
+                        "name":  "非管理员审核预约被拒绝",
+                        "passed":  true,
+                        "detail":  "code=403, message=仅管理员可以审核预约"
+                    },
+                    {
+                        "name":  "管理员审核拒绝预约",
+                        "passed":  true,
+                        "detail":  "status=CANCELLED"
+                    },
+                    {
+                        "name":  "审核拒绝后场馆解锁恢复 AVAILABLE",
+                        "passed":  true,
+                        "detail":  "status=AVAILABLE"
+                    },
+                    {
+                        "name":  "已取消预约不能签到或完成",
+                        "passed":  true,
+                        "detail":  "checkin=409, complete=409"
+                    },
+                    {
+                        "name":  "已完成预约终态保护",
+                        "passed":  true,
+                        "detail":  "cancel=409, audit=409, checkin=409"
+                    },
+                    {
+                        "name":  "创建并批准已过期时间预约用于定时扫描",
+                        "passed":  true,
+                        "detail":  "reservationId=4, start=2026-12-13T09:00:00"
+                    },
+                    {
+                        "name":  "Spring @Scheduled 定时任务自动取消过期预约并解锁场馆",
+                        "passed":  true,
+                        "detail":  "reservationStatus=CANCELLED, venueStatus=AVAILABLE, waitSeconds=12"
+                    },
+                    {
                         "name":  "50并发场馆锁定仅一个成功并安全解锁",
                         "passed":  true,
-                        "detail":  "successCount=1, winnerNo=CONC_20261215151934_1, unlock=True"
+                        "detail":  "successCount=1, winnerNo=CONC_20261215172511_1, unlock=True"
                     }
                 ],
     "createdIds":  {
@@ -208,6 +353,6 @@
                        "venueId":  3,
                        "selfVenueId":  4,
                        "reservationId":  1,
-                       "lockVenueId":  5
+                       "lockVenueId":  7
                    }
 }
