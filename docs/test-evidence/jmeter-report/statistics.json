@@ -1,0 +1,34 @@
+{
+  "GET /api/venues?page=1&size=10" : {
+    "transaction" : "GET /api/venues?page=1&size=10",
+    "sampleCount" : 100,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 71.52000000000001,
+    "medianResTime" : 14.0,
+    "minResTime" : 10.0,
+    "maxResTime" : 944.0,
+    "pct1ResTime" : 105.90000000000029,
+    "pct2ResTime" : 605.8999999999988,
+    "pct3ResTime" : 943.6499999999999,
+    "throughput" : 20.59308072487644,
+    "receivedKBytesPerSec" : 51.65444488776771,
+    "sentKBytesPerSec" : 3.3785523064250413
+  },
+  "Total" : {
+    "transaction" : "Total",
+    "sampleCount" : 100,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 71.52000000000001,
+    "medianResTime" : 14.0,
+    "minResTime" : 10.0,
+    "maxResTime" : 944.0,
+    "pct1ResTime" : 105.90000000000029,
+    "pct2ResTime" : 605.8999999999988,
+    "pct3ResTime" : 943.6499999999999,
+    "throughput" : 20.59308072487644,
+    "receivedKBytesPerSec" : 51.65444488776771,
+    "sentKBytesPerSec" : 3.3785523064250413
+  }
+}
