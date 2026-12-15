@@ -7,11 +7,11 @@
 - `mvn compile`：6 个 Reactor 工程全部成功。
 - `mvn test`：18 个 JUnit 5 测试全部通过（覆盖 TC01～TC15，并额外覆盖预约保存失败补偿）。
 - `mvn clean package`：5 个可执行 Spring Boot JAR 全部生成。
-- 真实端到端联调：在 MySQL 8.0.34 + Nacos 2.3.2 环境完成 68/68 项检查，覆盖登录、注册、用户启用/禁用、分类管理、场馆修改/审核拒绝/下架/删除、预约全链路、未完成评价拒绝、终态保护、统计聚合、真实 `@Scheduled` 自动取消过期预约与 50 并发原子锁定。
+- 真实端到端联调：在 MySQL 8.0.34 + Nacos 2.3.2（分组 `zqw151`）环境完成 68/68 项检查，覆盖登录、注册、用户启用/禁用、分类管理、场馆修改/审核拒绝/下架/删除、预约全链路、未完成评价拒绝、终态保护、统计聚合、真实 `@Scheduled` 自动取消过期预约与 50 并发原子锁定。
 - JMeter 5.6.3 实测：50 线程、5 秒 Ramp-Up、每线程 2 次循环，共 100 次请求；吞吐量 20.59 请求/s，平均响应 71.52 ms，P95 605.90 ms，错误率 0%。
 - 禅道 22.7 实测：建立“校园活动与场馆预约平台”产品、测试项目与 V1.0 迭代，维护 5 个用例模块、24 条测试用例和 1 个系统测试单；24/24 条通过、0 条失败，登记并修复回归 2 个真实缺陷（BUG-3、BUG-4）。
-- 运行态冒烟测试：禁用 Nacos 注册并延迟数据库建连后，5 个 JAR 均成功启动，4 个业务服务的 Swagger/OpenAPI 端点返回 200。
-- Gateway 冒烟测试：健康检查 `UP`，6 条 `lb://` 路由正确加载，CORS 预检返回 200，全局日志过滤器正常输出。
+- 运行态冒烟测试：关闭 Nacos 注册并将数据库指向不可达端口（Hikari `initializationFailTimeout=-1`）后，5 个 JAR 仍成功启动，4 个业务服务的 Swagger UI 与 `/v3/api-docs` 均返回 200；证据：`runtime-logs/resilience-smoke-results.json`。
+- Gateway 补充实测：Nacos 分组 `zqw151` 中 5 个服务各有 1 个健康实例；`/actuator/gateway/routes` 返回 6 条全部为 `lb://` 的路由；CORS 预检返回 200；全局日志过滤器正常输出；证据：`runtime-logs/supplemental-test-results.json`。
 - 初始化密码 `123456` 的 BCrypt 哈希已使用 `BCryptPasswordEncoder(10)` 生成并验证匹配。
 
 ## IntelliJ IDEA 模块识别
@@ -223,9 +223,10 @@ $2a$10$t1XLGf0W9WiQR7hxm9VkqOoq7WKNzrX.Wx.NXxUfkPoSTkQiSHjky
 | `MYSQL_HOST` | `127.0.0.1` | MySQL 地址 |
 | `MYSQL_PORT` | `3306` | MySQL 端口 |
 | `MYSQL_USERNAME` | `root` | MySQL 用户名 |
-| `MYSQL_PASSWORD` | `123456` | MySQL 密码 |
+| `MYSQL_PASSWORD` | 无，必须设置 | MySQL 密码，禁止写回源码或配置文件 |
 | `NACOS_SERVER_ADDR` | `127.0.0.1:8848` | Nacos 地址 |
 | `NACOS_NAMESPACE` | 空 | Nacos 命名空间 |
+| `NACOS_GROUP` | `zqw151` | Nacos 服务分组 |
 | `SERVICE_IP` | `127.0.0.1` | 注册到 Nacos 的实例 IP |
 
 三个调用方服务的 Feign 默认配置为：
@@ -533,7 +534,7 @@ java -jar feedback-service/target/feedback-service-1.0.0.jar
 java -jar gateway-service/target/gateway-service-1.0.0.jar
 ```
 
-也可在 IntelliJ IDEA 中按上述顺序运行各启动类。Nacos 服务列表中应依次出现 5 个实例。
+也可在 IntelliJ IDEA 中按上述顺序运行各启动类。Nacos 服务列表在分组 `zqw151` 下应依次出现 5 个健康实例。
 
 ---
 

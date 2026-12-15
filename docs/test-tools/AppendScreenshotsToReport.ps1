@@ -130,7 +130,7 @@ try {
     $nacos = $shotMap["nacos-services.png"]
     $pos = Add-FormattedParagraph $doc $pos "B.1 Nacos 2.3.2 服务注册列表" "subheading"
     $pos = Add-ScreenshotImage $doc $pos (Join-Path $ScreenshotDir "nacos-services.png")
-    $pos = Add-FormattedParagraph $doc $pos ("图B-1 Nacos 2.3.2 服务管理页面真实截图：user-service、venue-service、reservation-service、feedback-service、gateway-service 共5个服务均为1个健康实例。截取时间：" + $nacos.capturedAt) "caption"
+    $pos = Add-FormattedParagraph $doc $pos ("图B-1 Nacos 2.3.2 服务管理页面真实截图：user-service、venue-service、reservation-service、feedback-service、gateway-service 在分组 zqw151 下各为1个健康实例。截取时间：" + $nacos.capturedAt) "caption"
 
     $swagger = $shotMap["swagger-venue.png"]
     $pos = Add-FormattedParagraph $doc $pos "B.2 Swagger UI 接口文档" "subheading"

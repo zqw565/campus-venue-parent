@@ -94,7 +94,7 @@ function Invoke-Api {
 }
 
 function Invoke-NacosInstances([string]$serviceName) {
-    $uri = "$NacosUrl/nacos/v1/ns/instance/list?serviceName=$serviceName&groupName=DEFAULT_GROUP&namespaceId=public&healthyOnly=true"
+    $uri = "$NacosUrl/nacos/v1/ns/instance/list?serviceName=$serviceName&groupName=zqw151&namespaceId=public&healthyOnly=true"
     $resp = Invoke-RestMethod -Uri $uri -Method Get -TimeoutSec 5
     return @($resp.hosts)
 }
@@ -518,6 +518,7 @@ try {
         executedAt = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
         gatewayUrl = $GatewayUrl
         nacosUrl = $NacosUrl
+        nacosGroup = "zqw151"
         checkCount = $checks.Count
         passedCount = $passed
         failedCount = $checks.Count - $passed

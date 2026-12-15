@@ -276,7 +276,7 @@ Controller 使用 @Valid 与 jakarta.validation 注解校验入参；Service 再
 
     $p89 = (@'
 实际执行 mvn test，共运行 18 个 JUnit 5 用例，全部通过，0 失败、0 错误。测试代码位于各模块 src/test/java，Surefire 报告位于各模块 target/surefire-reports。TC01~TC15 覆盖注册、登录、场馆发布与审核、预约创建、外部信用校验、自预约校验、预约状态流转、取消、评价与统计等核心规则；附加用例验证本地预约保存异常时会使用同一 reservationNo 调用补偿解锁。
-在真实 MySQL 8.0.34 + Nacos 2.3.2 环境中启动 5 个服务后，执行了 68 项端到端检查并全部通过：最小权限/角色校验、分类新增与查询、用户禁用/启用、场馆修改/审核拒绝/下架/删除、完整预约闭环、未完成评价拒绝、审核拒绝解锁、终态保护、统计聚合、真实 Spring @Scheduled 自动取消过期预约与 50 并发原子锁均符合预期。原始证据保存在 runtime-logs/integration-results.json。
+在真实 MySQL 8.0.34 + Nacos 2.3.2 环境中启动 5 个服务后，执行了 68 项端到端检查并全部通过：最小权限/角色校验、分类新增与查询、用户禁用/启用、场馆修改/审核拒绝/下架/删除、完整预约闭环、未完成评价拒绝、审核拒绝解锁、终态保护、统计聚合、真实 Spring @Scheduled 自动取消过期预约与 50 并发原子锁均符合预期。原始证据保存在 runtime-logs/integration-results.json。补充实测确认：5 个服务在 Nacos 分组 zqw151 下各有 1 个健康实例，Gateway 的 /actuator/gateway/routes 返回 6 条且全部为 lb:// 路由，CORS OPTIONS 预检返回 200；在关闭 Nacos 注册并将数据库指向不可达端口后，5 个 JAR 均成功启动，4 个业务服务的 Swagger UI 与 OpenAPI 均返回 200。补充证据见 runtime-logs/supplemental-test-results.json 与 runtime-logs/resilience-smoke-results.json。
 '@).Trim()
     Replace-Once $doc "［JUnit 断言、Postman 集合或 Swagger 文档路径，以及测试运行记录］" $p89 "body"
 
@@ -287,8 +287,8 @@ Controller 使用 @Valid 与 jakarta.validation 注解校验入参；Service 再
     Replace-Once $doc "［压力测试结果分析、性能瓶颈及改进建议；附 JMeter 脚本与报告］" $p93 "body"
 
     $p101 = (@'
-功能测试计划 24 项（18 个 JUnit 单元测试 + 6 个集成测试场景），实际执行 24 项、通过 24 项、失败 0 项、未执行 0 项，通过率 100%。6 个集成场景对应的 68 项原子检查全部通过，5 个服务在 Nacos 中均注册为健康实例；编译、可执行 JAR 打包与真实数据库联调成功。
-JMeter 单独执行 100 次请求，HTTP/业务成功率 100%，错误率 0%。禅道未在当前环境部署，因此不伪造禅道截图；代码已通过 GitHub API 在线提交并记录于 7.2 节。
+功能测试计划 24 项（18 个 JUnit 单元测试 + 6 个集成测试场景），实际执行 24 项、通过 24 项、失败 0 项、未执行 0 项，通过率 100%。6 个集成场景对应的 68 项原子检查全部通过，5 个服务在 Nacos 分组 zqw151 中均注册为健康实例；编译、可执行 JAR 打包与真实数据库联调成功。
+JMeter 单独执行 100 次请求，HTTP/业务成功率 100%，错误率 0%。禅道 22.7 已完成产品、项目、迭代、构建、24条用例、系统测试单与2个缺陷的完整闭环；测试单“V1.0.0 系统测试单（真实环境）”记录24/24通过、0失败并已关闭，真实截图与结构化证据见附录C及 runtime-logs/zentao-results.json。代码已通过 GitHub API 在线提交并记录于 7.2 节。
 '@).Trim()
     Replace-Once $doc "［测试结论及未通过项分析］" $p101 "body"
 
@@ -296,7 +296,7 @@ JMeter 单独执行 100 次请求，HTTP/业务成功率 100%，错误率 0%。�
     # 第7章 正文
     # -------------------------------------------------------------------------
     $p119 = (@'
-本项目为个人独立项目，使用 GitHub 进行远程版本托管，仓库地址为 https://github.com/zqw565/campus-venue-parent ，默认分支为 main。本机未安装 Git 命令行工具，因此通过 GitHub REST API 在线上传并创建真实提交：初始提交为 24d428f27dbd3ade7bf3c96a7bfba1fc0d7537aa（chore: initialize repository with README）；完整项目提交为 a9f5aa5263948bd6c480f141d8ef49c5aa4c9a9c（feat: complete campus venue microservice platform）；文档提交为 f61af1c196222322d5a0b836242ecf089e439155（docs: add final report and test evidence）。三次提交合计形成255个仓库文件，其中项目源码与配置119个，最终报告、4张真实截图、联调结果和JMeter报告位于 docs 目录，自动排除 target、JAR、.idea、.iml 和密钥文件。
+本项目为个人独立项目，使用 GitHub 进行远程版本托管，仓库地址为 https://github.com/zqw565/campus-venue-parent ，默认分支为 main。本机未安装 Git 命令行工具，因此通过 GitHub REST API 在线上传并创建真实提交：初始提交 24d428f27dbd3ade7bf3c96a7bfba1fc0d7537aa（chore: initialize repository with README）；完整项目提交 a9f5aa5263948bd6c480f141d8ef49c5aa4c9a9c（feat: complete campus venue microservice platform）；文档提交 f61af1c196222322d5a0b836242ecf089e439155（docs: add final report and test evidence）；扩展联调提交 19c2aad7926d439185077ec045fb804806c5afb1（test: expand real integration coverage to 68 checks）；禅道归档提交 3df989cd4488d4302a5d0a1927b8ee38cbdb02d1（test: add ZenTao 22.7 execution and regression evidence）。截至 3df989c 共形成 5 次真实提交、276 个仓库文件；项目源码与配置、最终报告、10 张真实截图（4 张运行环境截图 + 6 张禅道截图）、联调结果、JMeter 与禅道证据位于 docs 目录，自动排除 target、JAR、.idea、.iml 和密钥文件。
 项目由本人独立完成，未进行多人并行分支开发，因此不存在 Pull Request 合并或冲突处理记录。后续新增功能可从 main 创建 feature 分支，经 Pull Request 审查后合并。
 '@).Trim()
     Replace-Once $doc "［仓库地址、分支策略、版本同步及冲突处理说明；无冲突时如实说明］" $p119 "body"
@@ -359,7 +359,7 @@ JMeter 单独执行 100 次请求，HTTP/业务成功率 100%，错误率 0%。�
 
     $t6 = $doc.Tables.Item(6)
     Fill-DataRows $t6 @(
-        @("Nacos 服务注册与发现", "Nacos Discovery；server-addr=127.0.0.1:8848；DEFAULT_GROUP；各服务 @EnableDiscoveryClient", "5 个 application.yml；冒烟启动成功；Gateway 路由可按服务名加载"),
+    @("Nacos 服务注册与发现", "Nacos Discovery；server-addr=127.0.0.1:8848；zqw151；各服务 @EnableDiscoveryClient", "5 个 application.yml；冒烟启动成功；Gateway 路由可按服务名加载"),
         @("服务间远程调用", "@EnableFeignClients；UserClient/VenueClient/ReservationClient；连接超时 3000ms、读取超时 5000ms；结果码判断与超时补偿", "各服务 feign 包；ReservationServiceImpl.acquireVenueLock()；TC07 与补偿测试"),
         @("网关路由", "spring-cloud-starter-gateway（无 starter-web）；6 条 lb:// 路由；globalcors；RequestLogGlobalFilter；gateway actuator 启用", "gateway-service/application.yml；RequestLogGlobalFilter.java；6 条路由与 CORS 200 冒烟结果"),
         @("负载均衡", "spring-cloud-starter-loadbalancer；路由 URI 全部使用 lb://服务名；由 Nacos 实例列表驱动", "gateway/venue/reservation/feedback 的 pom.xml；Gateway route uri")
@@ -526,7 +526,7 @@ JMeter 单独执行 100 次请求，HTTP/业务成功率 100%，错误率 0%。�
     Set-CellData $t18 4 2 "Gateway actuator 列表包含 gateway，但 /actuator/gateway/routes 返回404" 8.0
     Set-CellData $t18 4 3 "Spring Cloud Gateway 4.1.2 的 management.endpoint.gateway.enabled 默认 false" 8.0
     Set-CellData $t18 4 4 "在 gateway application.yml 显式启用 gateway actuator endpoint" 8.0
-    Set-CellData $t18 4 5 "重启后6条 lb:// 路由可见；CORS 预检200；GlobalFilter 日志正常" 8.0
+    Set-CellData $t18 4 5 "已解决（fixed）；补充实测6条 lb:// 路由可见，CORS预检200（supplemental-test-results.json）" 8.0
 
     $t19 = $doc.Tables.Item(19)
     $summaryRows = New-Object System.Collections.ArrayList
@@ -568,8 +568,10 @@ JMeter 单独执行 100 次请求，HTTP/业务成功率 100%，错误率 0%。�
     $t24 = $doc.Tables.Item(24)
     Fill-DataRows $t24 @(
         @("2026-12-15", "main / 24d428f", "通过 GitHub API 在线初始化仓库并提交 README（chore: initialize repository with README）", "https://github.com/zqw565/campus-venue-parent/commit/24d428f"),
-        @("2026-12-15", "main / a9f5aa5", "通过 GitHub Data API 上传其余118个源码、配置、SQL、测试与文档文件：feat: complete campus venue microservice platform", "https://github.com/zqw565/campus-venue-parent/commit/a9f5aa5"),
-        @("2026-12-15", "main / f61af1c", "通过 GitHub API 上传最终 Word 报告、4张真实截图、联调结果与 JMeter 证据：docs: add final report and test evidence", "https://github.com/zqw565/campus-venue-parent/commit/f61af1c")
+        @("2026-12-15", "main / a9f5aa5", "通过 GitHub Data API 上传源码、配置、SQL、测试与文档：feat: complete campus venue microservice platform", "https://github.com/zqw565/campus-venue-parent/commit/a9f5aa5"),
+        @("2026-12-15", "main / f61af1c", "通过 GitHub API 上传最终 Word 报告、运行截图、联调结果与 JMeter 证据：docs: add final report and test evidence", "https://github.com/zqw565/campus-venue-parent/commit/f61af1c"),
+        @("2026-12-15", "main / 19c2aad", "通过 GitHub API 扩充并上传 68 项真实联调覆盖：test: expand real integration coverage to 68 checks", "https://github.com/zqw565/campus-venue-parent/commit/19c2aad"),
+        @("2026-12-15", "main / 3df989c", "通过 GitHub API 上传禅道 22.7 测试结果、6 张真实截图与更新后的报告：test: add ZenTao 22.7 execution and regression evidence", "https://github.com/zqw565/campus-venue-parent/commit/3df989c")
     ) 8.5
 
     $t25 = $doc.Tables.Item(25)

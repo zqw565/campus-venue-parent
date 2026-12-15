@@ -13,7 +13,7 @@ spring:
         enabled: true
         ip: ${SERVICE_IP:127.0.0.1}
         namespace: ${NACOS_NAMESPACE:}
-        group: DEFAULT_GROUP
+        group: ${NACOS_GROUP:zqw151}
     gateway:
       routes:
         - id: user-service

@@ -7,6 +7,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+Add-Type -AssemblyName System.Net.Http
 if (-not (Test-Path -LiteralPath $ScreenshotDir)) {
     New-Item -ItemType Directory -Path $ScreenshotDir -Force | Out-Null
 }
@@ -44,7 +45,7 @@ function Start-ServiceJar([string]$name, [int]$port, [string]$jarRelativePath) {
 }
 
 function Wait-NacosService([string]$serviceName, [int]$timeoutSeconds = 20) {
-    $uri = "$NacosUrl/nacos/v1/ns/instance/list?serviceName=$serviceName&groupName=DEFAULT_GROUP&namespaceId=public&healthyOnly=true"
+    $uri = "$NacosUrl/nacos/v1/ns/instance/list?serviceName=$serviceName&groupName=zqw151&namespaceId=public&healthyOnly=true"
     $deadline = (Get-Date).AddSeconds($timeoutSeconds)
     do {
         try {
@@ -113,8 +114,90 @@ try {
     }
     Start-Sleep -Seconds 2
 
+    $nacosGroup = "zqw151"
+    $nacosInstances = New-Object System.Collections.ArrayList
+    foreach ($svc in "user-service", "venue-service", "reservation-service", "feedback-service", "gateway-service") {
+        $uri = "$NacosUrl/nacos/v1/ns/instance/list?serviceName=$svc&groupName=$nacosGroup&namespaceId=public&healthyOnly=true"
+        $resp = Invoke-RestMethod -Uri $uri -Method Get -TimeoutSec 5
+        $hosts = @($resp.hosts)
+        [void]$nacosInstances.Add([ordered]@{
+            serviceName = $svc
+            groupName = $nacosGroup
+            healthyInstanceCount = $hosts.Count
+            instances = @($hosts | ForEach-Object {
+                [ordered]@{
+                    ip = $_.ip
+                    port = $_.port
+                    healthy = $_.healthy
+                }
+            })
+        })
+        if ($hosts.Count -ne 1) {
+            throw "Nacos 分组 $nacosGroup 中服务 $svc 健康实例数不为1：$($hosts.Count)"
+        }
+    }
+
+    $gatewayUrl = "http://127.0.0.1:8080"
+    $routeResponse = Invoke-WebRequest -Uri "$gatewayUrl/actuator/gateway/routes" -UseBasicParsing -TimeoutSec 10
+    $routeJson = $routeResponse.Content | ConvertFrom-Json
+    $routes = @($routeJson)
+    $routeIds = @($routes | ForEach-Object { $_.route_id })
+    $routeUris = @($routes | ForEach-Object { $_.uri })
+    $allRoutesLoadBalanced = (@($routeUris | Where-Object { $_ -notlike "lb://*" }).Count -eq 0)
+    if ($routes.Count -ne 6 -or -not $allRoutesLoadBalanced) {
+        throw "Gateway 路由校验失败：routeCount=$($routes.Count), allLb=$allRoutesLoadBalanced"
+    }
+
+    $corsClient = [System.Net.Http.HttpClient]::new()
+    try {
+        $corsRequest = [System.Net.Http.HttpRequestMessage]::new(
+            [System.Net.Http.HttpMethod]::Options,
+            "$gatewayUrl/api/venues?page=1&size=2"
+        )
+        [void]$corsRequest.Headers.TryAddWithoutValidation("Origin", "http://localhost:5173")
+        [void]$corsRequest.Headers.TryAddWithoutValidation("Access-Control-Request-Method", "GET")
+        $corsResponse = $corsClient.SendAsync($corsRequest).GetAwaiter().GetResult()
+        $corsStatus = [int]$corsResponse.StatusCode
+        $allowOrigin = ""
+        if ($corsResponse.Headers.Contains("Access-Control-Allow-Origin")) {
+            $allowOrigin = ($corsResponse.Headers.GetValues("Access-Control-Allow-Origin") -join ",")
+        }
+        $allowMethods = ""
+        if ($corsResponse.Headers.Contains("Access-Control-Allow-Methods")) {
+            $allowMethods = ($corsResponse.Headers.GetValues("Access-Control-Allow-Methods") -join ",")
+        }
+        if ($corsStatus -ne 200 -or [string]::IsNullOrWhiteSpace($allowOrigin)) {
+            throw "Gateway CORS 预检校验失败：status=$corsStatus, allowOrigin=$allowOrigin"
+        }
+    } finally {
+        $corsClient.Dispose()
+    }
+
+    $runtimeDir = "D:\SpringBoot\实训\runtime-logs"
+    $supplemental = [ordered]@{
+        executedAt = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
+        nacosUrl = $NacosUrl
+        nacosGroup = $nacosGroup
+        nacosServices = $nacosInstances
+        gatewayUrl = $gatewayUrl
+        gatewayRoutesEndpointStatus = [int]$routeResponse.StatusCode
+        gatewayRouteCount = $routes.Count
+        gatewayRouteIds = $routeIds
+        gatewayRouteUris = $routeUris
+        allGatewayRoutesUseLb = $allRoutesLoadBalanced
+        corsPreflightStatus = $corsStatus
+        corsAllowOrigin = $allowOrigin
+        corsAllowMethods = $allowMethods
+    }
+    [System.IO.File]::WriteAllText(
+        (Join-Path $runtimeDir "supplemental-test-results.json"),
+        ($supplemental | ConvertTo-Json -Depth 10),
+        [System.Text.UTF8Encoding]::new($false)
+    )
+    Write-Host "Supplemental checks passed: nacosGroup=$nacosGroup, routes=$($routes.Count), cors=$corsStatus"
+
     Capture-Url "http://127.0.0.1:8848/nacos/#/serviceManagement?dataId=&group=&appName=&namespace=public" `
-        "nacos-services.png" 1600 1000 8000 "Nacos 2.3.2 服务列表真实截图，显示5个健康服务实例"
+        "nacos-services.png" 1600 1000 8000 "Nacos 2.3.2 服务列表真实截图，显示分组 zqw151 下 5 个健康服务实例"
 
     Capture-Url "http://127.0.0.1:8082/swagger-ui/index.html" `
         "swagger-venue.png" 1600 1100 9000 "venue-service Swagger UI 真实接口页面截图"

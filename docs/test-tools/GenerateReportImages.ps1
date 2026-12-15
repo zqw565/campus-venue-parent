@@ -254,7 +254,7 @@ $fSmall = New-Object System.Drawing.Font -ArgumentList "Microsoft YaHei", 15, ([
 
 Draw-Box $g 450 120 700 68 "客户端 / Postman / Swagger UI（本项目未包含前端页面）" "" "#EDF2F7" "#64748B" 20 15
 Draw-Box $g 430 220 740 74 "gateway-service :8080`nSpring Cloud Gateway · CORS · GlobalFilter 日志" "" "#DDEBF7" "#2F75B5" 22 16
-Draw-Box $g 1250 120 300 116 "Nacos 2.x :8848`n服务注册与发现`nDEFAULT_GROUP" "" "#E2F0D9" "#548235" 21 16
+    Draw-Box $g 1250 120 300 116 "Nacos 2.x :8848`n服务注册与发现`nzqw151" "" "#E2F0D9" "#548235" 21 16
 
 Draw-Arrow $g 800 188 800 220 "HTTP / JSON"
 $g.DrawLine((New-Object System.Drawing.Pen -ArgumentList (Get-Color "#2F5597"), 3), 205, 320, 1195, 320)
@@ -554,7 +554,7 @@ Save-Canvas $c "test_summary.png"
 $c = New-Canvas 1600 1000 "图6-1 系统部署与运行验证拓扑" "MySQL 8.0.34 + Nacos 2.3.2 + 5个微服务全链路联调与 JMeter 压测"
 $g = $c.Graphics
 
-Draw-Box $g 110 140 310 105 "Nacos 2.x · 127.0.0.1:8848" "服务注册与发现`nDEFAULT_GROUP" "#E2F0D9" "#548235" 20 15
+    Draw-Box $g 110 140 310 105 "Nacos 2.x · 127.0.0.1:8848" "服务注册与发现`nzqw151" "#E2F0D9" "#548235" 20 15
 Draw-Box $g 1180 140 310 105 "MySQL 8.0 · 127.0.0.1:3306" "4 个独立逻辑库`n账号密码由环境变量注入" "#EAF2F8" "#1F4E79" 20 15
 Draw-Box $g 475 140 650 90 "gateway-service :8080" "Spring Cloud Gateway · lb:// 路由 · CORS · GlobalFilter" "#DDEBF7" "#2F75B5" 22 16
 

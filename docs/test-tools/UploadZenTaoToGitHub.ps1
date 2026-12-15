@@ -3,6 +3,7 @@ param(
     [string]$Repo = "campus-venue-parent",
     [string]$Branch = "main",
     [string]$CommitMessage = "test: add ZenTao 22.7 execution and regression evidence",
+    [string]$ItemsFile = "",
     [string]$TokenFile = "",
     [string]$ResultFile = "",
     [switch]$DeleteTokenOnSuccess
@@ -15,7 +16,10 @@ Remove-Item Env:HTTP_PROXY,Env:HTTPS_PROXY,Env:ALL_PROXY,Env:GIT_HTTP_PROXY,Env:
 
 $utf8 = [System.Text.Encoding]::UTF8
 $workspaceRoot = Split-Path -Parent $PSScriptRoot
-$itemsPath = Join-Path $PSScriptRoot "zentao-upload-items.json"
+if ([string]::IsNullOrWhiteSpace($ItemsFile)) {
+    $ItemsFile = Join-Path $PSScriptRoot "zentao-upload-items.json"
+}
+$itemsPath = $ItemsFile
 
 if ([string]::IsNullOrWhiteSpace($TokenFile)) {
     $candidate1 = Join-Path $workspaceRoot ".github_token.txt.txt"
@@ -143,4 +147,4 @@ if ($DeleteTokenOnSuccess) {
     Remove-Item -LiteralPath $TokenFile -Force -ErrorAction SilentlyContinue
 }
 
-"GITHUB_ZENTAO_SUCCESS files=$($items.Count) totalFiles=$totalFiles sha=$commitSha url=$($result.commitUrl)"
+"GITHUB_EVIDENCE_SUCCESS files=$($items.Count) totalFiles=$totalFiles sha=$commitSha url=$($result.commitUrl)"

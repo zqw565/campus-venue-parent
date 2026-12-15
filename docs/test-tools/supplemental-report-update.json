@@ -1,0 +1,111 @@
+{
+  "paragraphReplacements": [
+    {
+      "kind": "body",
+      "oldText": "在真实 MySQL 8.0.34 + Nacos 2.3.2 环境中启动 5 个服务后，执行了 68 项端到端检查并全部通过：最小权限/角色校验、分类新增与查询、用户禁用/启用、场馆修改/审核拒绝/下架/删除、完整预约闭环、未完成评价拒绝、审核拒绝解锁、终态保护、统计聚合、真实 Spring @Scheduled 自动取消过期预约与 50 并发原子锁均符合预期。原始证据保存在 runtime-logs/integration-results.json。",
+      "newText": "在真实 MySQL 8.0.34 + Nacos 2.3.2 环境中启动 5 个服务后，执行了 68 项端到端检查并全部通过：最小权限/角色校验、分类新增与查询、用户禁用/启用、场馆修改/审核拒绝/下架/删除、完整预约闭环、未完成评价拒绝、审核拒绝解锁、终态保护、统计聚合、真实 Spring @Scheduled 自动取消过期预约与 50 并发原子锁均符合预期。原始证据保存在 runtime-logs/integration-results.json。补充实测确认：5 个服务在 Nacos 分组 zqw151 下各有 1 个健康实例，Gateway 的 /actuator/gateway/routes 返回 6 条且全部为 lb:// 路由，CORS OPTIONS 预检返回 200；在关闭 Nacos 注册并将数据库指向不可达端口后，5 个 JAR 均成功启动，4 个业务服务的 Swagger UI 与 OpenAPI 均返回 200。补充证据见 runtime-logs/supplemental-test-results.json 与 runtime-logs/resilience-smoke-results.json。"
+    },
+    {
+      "kind": "body",
+      "oldText": "本项目为个人独立项目，使用 GitHub 进行远程版本托管，仓库地址为 https://github.com/zqw565/campus-venue-parent ，默认分支为 main。本机未安装 Git 命令行工具，因此通过 GitHub REST API 在线上传并创建真实提交：初始提交为 24d428f27dbd3ade7bf3c96a7bfba1fc0d7537aa（chore: initialize repository with README）；完整项目提交为 a9f5aa5263948bd6c480f141d8ef49c5aa4c9a9c（feat: complete campus venue microservice platform）；文档提交为 f61af1c196222322d5a0b836242ecf089e439155（docs: add final report and test evidence）。三次提交合计形成255个仓库文件，其中项目源码与配置119个，最终报告、4张真实截图、联调结果和JMeter报告位于 docs 目录，自动排除 target、JAR、.idea、.iml 和密钥文件。",
+      "newText": "本项目为个人独立项目，使用 GitHub 进行远程版本托管，仓库地址为 https://github.com/zqw565/campus-venue-parent ，默认分支为 main。本机未安装 Git 命令行工具，因此通过 GitHub REST API 在线上传并创建真实提交：初始提交 24d428f27dbd3ade7bf3c96a7bfba1fc0d7537aa（chore: initialize repository with README）；完整项目提交 a9f5aa5263948bd6c480f141d8ef49c5aa4c9a9c（feat: complete campus venue microservice platform）；文档提交 f61af1c196222322d5a0b836242ecf089e439155（docs: add final report and test evidence）；扩展联调提交 19c2aad7926d439185077ec045fb804806c5afb1（test: expand real integration coverage to 68 checks）；禅道归档提交 3df989cd4488d4302a5d0a1927b8ee38cbdb02d1（test: add ZenTao 22.7 execution and regression evidence）。截至 3df989c 共形成 5 次真实提交、276 个仓库文件；项目源码与配置、最终报告、10 张真实截图（4 张运行环境截图 + 6 张禅道截图）、联调结果、JMeter 与禅道证据位于 docs 目录，自动排除 target、JAR、.idea、.iml 和密钥文件。"
+    },
+    {
+      "kind": "caption",
+      "oldText": "图B-1 Nacos 2.3.2 服务管理页面真实截图：user-service、venue-service、reservation-service、feedback-service、gateway-service 共5个服务均为1个健康实例。截取时间：2026-12-15 15:43:26",
+      "newText": "图B-1 Nacos 2.3.2 服务管理页面真实截图：user-service、venue-service、reservation-service、feedback-service、gateway-service 在分组 zqw151 下各为 1 个健康实例。截取时间：2026-12-15 22:47:36"
+    },
+    {
+      "kind": "caption",
+      "oldText": "图B-2 venue-service Swagger UI 真实页面截图：展示场馆发布、查询、审核、修改、下架以及 lock、unlock、finish 等接口。截取时间：2026-12-15 15:43:28",
+      "newText": "图B-2 venue-service Swagger UI 真实页面截图：展示场馆发布、查询、审核、修改、下架以及 lock、unlock、finish 等接口。截取时间：2026-12-15 22:47:38"
+    },
+    {
+      "kind": "caption",
+      "oldText": "图B-3 经由 Gateway 请求 GET http://localhost:8080/api/venues?page=1&size=2 的真实响应截图：返回 Result.code=200，包含分页记录与场馆状态字段。截取时间：2026-12-15 15:43:30",
+      "newText": "图B-3 经由 Gateway 请求 GET http://localhost:8080/api/venues?page=1&size=2 的真实响应截图：返回 Result.code=200，包含分页记录与场馆状态字段。截取时间：2026-12-15 22:47:40"
+    },
+    {
+      "kind": "caption",
+      "oldText": "图B-4 Apache JMeter 5.6.3 HTML Dashboard 真实页面截图：50线程、5秒Ramp-Up、共100次请求，失败0、错误率0.00%，平均71.52ms，P95 605.90ms，吞吐量20.59请求/s。截取时间：2026-12-15 15:43:31",
+      "newText": "图B-4 Apache JMeter 5.6.3 HTML Dashboard 真实页面截图：50线程、5秒Ramp-Up、共100次请求，失败0、错误率0.00%，平均71.52ms，P95 605.90ms，吞吐量20.59请求/s。截取时间：2026-12-15 22:47:41"
+    }
+  ],
+  "table18Row3Col5": "已解决（fixed）；补充实测6条 lb:// 路由可见，CORS预检200（supplemental-test-results.json）",
+  "table24Rows": [
+    [
+      "2026-12-15",
+      "main / 24d428f",
+      "通过 GitHub API 在线初始化仓库并提交 README（chore: initialize repository with README）",
+      "https://github.com/zqw565/campus-venue-parent/commit/24d428f"
+    ],
+    [
+      "2026-12-15",
+      "main / a9f5aa5",
+      "通过 GitHub Data API 上传源码、配置、SQL、测试与文档：feat: complete campus venue microservice platform",
+      "https://github.com/zqw565/campus-venue-parent/commit/a9f5aa5"
+    ],
+    [
+      "2026-12-15",
+      "main / f61af1c",
+      "通过 GitHub API 上传最终 Word 报告、运行截图、联调结果与 JMeter 证据：docs: add final report and test evidence",
+      "https://github.com/zqw565/campus-venue-parent/commit/f61af1c"
+    ],
+    [
+      "2026-12-15",
+      "main / 19c2aad",
+      "通过 GitHub API 扩充并上传 68 项真实联调覆盖：test: expand real integration coverage to 68 checks",
+      "https://github.com/zqw565/campus-venue-parent/commit/19c2aad"
+    ],
+    [
+      "2026-12-15",
+      "main / 3df989c",
+      "通过 GitHub API 上传禅道 22.7 测试结果、6 张真实截图与更新后的报告：test: add ZenTao 22.7 execution and regression evidence",
+      "https://github.com/zqw565/campus-venue-parent/commit/3df989c"
+    ]
+  ],
+  "images": [
+    {
+      "kind": "table",
+      "tableIndex": 4,
+      "file": "architecture.png",
+      "maxWidth": 430,
+      "maxHeight": 335
+    },
+    {
+      "kind": "table",
+      "tableIndex": 22,
+      "file": "deployment_verify.png",
+      "maxWidth": 430,
+      "maxHeight": 335
+    },
+    {
+      "kind": "caption",
+      "captionPrefix": "图B-1",
+      "file": "screenshots/nacos-services.png",
+      "maxWidth": 430,
+      "maxHeight": 325
+    },
+    {
+      "kind": "caption",
+      "captionPrefix": "图B-2",
+      "file": "screenshots/swagger-venue.png",
+      "maxWidth": 430,
+      "maxHeight": 325
+    },
+    {
+      "kind": "caption",
+      "captionPrefix": "图B-3",
+      "file": "screenshots/gateway-venues.png",
+      "maxWidth": 430,
+      "maxHeight": 325
+    },
+    {
+      "kind": "caption",
+      "captionPrefix": "图B-4",
+      "file": "screenshots/jmeter-dashboard.png",
+      "maxWidth": 430,
+      "maxHeight": 325
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+    "executedAt":  "2026-12-15 22:47:33",
+    "nacosUrl":  "http://127.0.0.1:8848",
+    "nacosGroup":  "zqw151",
+    "nacosServices":  [
+                          {
+                              "serviceName":  "user-service",
+                              "groupName":  "zqw151",
+                              "healthyInstanceCount":  1,
+                              "instances":  [
+                                                {
+                                                    "ip":  "127.0.0.1",
+                                                    "port":  8081,
+                                                    "healthy":  true
+                                                }
+                                            ]
+                          },
+                          {
+                              "serviceName":  "venue-service",
+                              "groupName":  "zqw151",
+                              "healthyInstanceCount":  1,
+                              "instances":  [
+                                                {
+                                                    "ip":  "127.0.0.1",
+                                                    "port":  8082,
+                                                    "healthy":  true
+                                                }
+                                            ]
+                          },
+                          {
+                              "serviceName":  "reservation-service",
+                              "groupName":  "zqw151",
+                              "healthyInstanceCount":  1,
+                              "instances":  [
+                                                {
+                                                    "ip":  "127.0.0.1",
+                                                    "port":  8083,
+                                                    "healthy":  true
+                                                }
+                                            ]
+                          },
+                          {
+                              "serviceName":  "feedback-service",
+                              "groupName":  "zqw151",
+                              "healthyInstanceCount":  1,
+                              "instances":  [
+                                                {
+                                                    "ip":  "127.0.0.1",
+                                                    "port":  8084,
+                                                    "healthy":  true
+                                                }
+                                            ]
+                          },
+                          {
+                              "serviceName":  "gateway-service",
+                              "groupName":  "zqw151",
+                              "healthyInstanceCount":  1,
+                              "instances":  [
+                                                {
+                                                    "ip":  "127.0.0.1",
+                                                    "port":  8080,
+                                                    "healthy":  true
+                                                }
+                                            ]
+                          }
+                      ],
+    "gatewayUrl":  "http://127.0.0.1:8080",
+    "gatewayRoutesEndpointStatus":  200,
+    "gatewayRouteCount":  6,
+    "gatewayRouteIds":  [
+                            "user-service",
+                            "venue-service",
+                            "venue-category-service",
+                            "reservation-service",
+                            "feedback-service",
+                            "stats-service"
+                        ],
+    "gatewayRouteUris":  [
+                             "lb://user-service",
+                             "lb://venue-service",
+                             "lb://venue-service",
+                             "lb://reservation-service",
+                             "lb://feedback-service",
+                             "lb://feedback-service"
+                         ],
+    "allGatewayRoutesUseLb":  true,
+    "corsPreflightStatus":  200,
+    "corsAllowOrigin":  "http://localhost:5173",
+    "corsAllowMethods":  "GET,POST,PUT,DELETE,PATCH,OPTIONS"
+}

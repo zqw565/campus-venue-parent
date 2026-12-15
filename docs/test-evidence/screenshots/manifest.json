@@ -1,32 +1,32 @@
 {
-    "capturedAt":  "2026-12-15 15:43:31",
+    "capturedAt":  "2026-12-15 22:47:41",
     "environment":  "Windows 11 + JDK 17 + MySQL 8.0.34 + Nacos 2.3.2 + 5 running services + Chrome 158",
     "screenshots":  [
                         {
                             "file":  "nacos-services.png",
                             "sourceUrl":  "http://127.0.0.1:8848/nacos/#/serviceManagement?dataId=\u0026group=\u0026appName=\u0026namespace=public",
-                            "capturedAt":  "2026-12-15 15:43:26",
-                            "note":  "Nacos 2.3.2 服务列表真实截图，显示5个健康服务实例",
-                            "size":  68021
+                            "capturedAt":  "2026-12-15 22:47:36",
+                            "note":  "Nacos 2.3.2 服务列表真实截图，显示分组 zqw151 下 5 个健康服务实例",
+                            "size":  65991
                         },
                         {
                             "file":  "swagger-venue.png",
                             "sourceUrl":  "http://127.0.0.1:8082/swagger-ui/index.html",
-                            "capturedAt":  "2026-12-15 15:43:28",
+                            "capturedAt":  "2026-12-15 22:47:38",
                             "note":  "venue-service Swagger UI 真实接口页面截图",
                             "size":  124540
                         },
                         {
                             "file":  "gateway-venues.png",
                             "sourceUrl":  "http://127.0.0.1:8080/api/venues?page=1\u0026size=2",
-                            "capturedAt":  "2026-12-15 15:43:30",
+                            "capturedAt":  "2026-12-15 22:47:40",
                             "note":  "通过 Gateway 访问场馆分页接口的真实 JSON 响应截图",
-                            "size":  16810
+                            "size":  17249
                         },
                         {
                             "file":  "jmeter-dashboard.png",
                             "sourceUrl":  "file:///D:/SpringBoot/实训/runtime-logs/jmeter-report/index.html",
-                            "capturedAt":  "2026-12-15 15:43:31",
+                            "capturedAt":  "2026-12-15 22:47:41",
                             "note":  "Apache JMeter 5.6.3 HTML Dashboard 真实页面截图",
                             "size":  75003
                         }

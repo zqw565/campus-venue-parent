@@ -1,0 +1,59 @@
+{
+    "executedAt":  "2026-12-15 22:50:05",
+    "scenario":  "Nacos discovery disabled and database connection delayed/unavailable",
+    "nacosDiscoveryEnabled":  false,
+    "databaseHost":  "127.0.0.1:3399",
+    "hikariInitializationFailTimeout":  -1,
+    "nacosGroupObservedDuringTest":  "zqw151",
+    "serviceCount":  5,
+    "allStarted":  true,
+    "businessSwaggerUiOk":  true,
+    "allNacosRegistrationsSuppressed":  true,
+    "services":  [
+                     {
+                         "name":  "user-service",
+                         "port":  8081,
+                         "primaryEndpoint":  "/v3/api-docs",
+                         "primaryEndpointStatus":  200,
+                         "swaggerUiStatus":  200,
+                         "nacosHealthyInstances":  0,
+                         "started":  true
+                     },
+                     {
+                         "name":  "venue-service",
+                         "port":  8082,
+                         "primaryEndpoint":  "/v3/api-docs",
+                         "primaryEndpointStatus":  200,
+                         "swaggerUiStatus":  200,
+                         "nacosHealthyInstances":  0,
+                         "started":  true
+                     },
+                     {
+                         "name":  "reservation-service",
+                         "port":  8083,
+                         "primaryEndpoint":  "/v3/api-docs",
+                         "primaryEndpointStatus":  200,
+                         "swaggerUiStatus":  200,
+                         "nacosHealthyInstances":  0,
+                         "started":  true
+                     },
+                     {
+                         "name":  "feedback-service",
+                         "port":  8084,
+                         "primaryEndpoint":  "/v3/api-docs",
+                         "primaryEndpointStatus":  200,
+                         "swaggerUiStatus":  200,
+                         "nacosHealthyInstances":  0,
+                         "started":  true
+                     },
+                     {
+                         "name":  "gateway-service",
+                         "port":  8080,
+                         "primaryEndpoint":  "/actuator/health",
+                         "primaryEndpointStatus":  200,
+                         "swaggerUiStatus":  -1,
+                         "nacosHealthyInstances":  0,
+                         "started":  true
+                     }
+                 ]
+}
