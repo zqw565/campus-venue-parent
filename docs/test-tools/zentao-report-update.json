@@ -1,0 +1,82 @@
+{
+  "sectionHeading": "5.4 禅道缺陷跟踪与回归测试",
+  "sectionIntro": "2026年12月15日在本机部署并运行禅道 22.7，围绕产品“校园活动与场馆预约平台”建立项目、V1.0核心功能测试迭代、V1.0.0构建、5个用例模块和24条测试用例（18条对应实际JUnit测试、6条对应真实联调场景），创建并执行“V1.0.0 系统测试单（真实环境）”。测试单最终状态为已关闭，24条用例全部通过、0条失败；同时登记并修复 BUG-3（统计分页500超过上限100）和 BUG-4（Gateway actuator路由端点默认关闭）两项真实缺陷，状态均为已解决（fixed）。原始结构化证据见 runtime-logs/zentao-results.json，禅道真实界面截图见附录C。",
+  "table18Rows": [
+    [
+      "BUG-3 / UT-TC15、IT02",
+      "/api/stats/overview 返回503“预约服务统计聚合失败”；页面无法获得统计概览",
+      "StatsServiceImpl.PAGE_SIZE=500，而预约/场馆分页接口 @Max(100)",
+      "将 PAGE_SIZE 调整为100，保留分页循环聚合，更新 StatsServiceTest 并重新打包部署",
+      "已解决（fixed）；68/68联调通过，概览/趋势/分布/快照均返回200"
+    ],
+    [
+      "BUG-4 / IT05、IT06",
+      "Gateway actuator 列表包含 gateway，但 /actuator/gateway/routes 返回404",
+      "Spring Cloud Gateway 4.1.2 的 management.endpoint.gateway.enabled 默认 false",
+      "在 gateway-service application.yml 显式启用 gateway actuator endpoint",
+      "已解决（fixed）；重启后6条 lb:// 路由可见，CORS预检200"
+    ],
+    [
+      "DEV-01 / 工程配置",
+      "IDEA 将 Java 文件识别为橙色咖啡杯，src/main/java 非源码根，包名不折叠",
+      ".idea 缺少 modules.xml 与子模块 .iml，外部缓存仍是初始单模块",
+      "补齐 modules.xml、5个 .iml、JDK17/Lombok/UTF-8 配置并关闭外部存储",
+      "回归通过；重开项目并 Maven Reload 后恢复"
+    ]
+  ],
+  "figureCaption": "图5-1说明：DEV-01为IDE工程配置问题；BUG-3与BUG-4已真实登记于禅道22.7并完成回归，状态均为已解决。本图保留为缺陷与回归汇总图，不替代禅道真实界面；项目、用例、测试单及缺陷页面截图见附录C。",
+  "replacements": [
+    {
+      "oldText": "JMeter 单独执行 100 次请求，HTTP/业务成功率 100%，错误率 0%。禅道未在当前环境部署，因此不伪造禅道截图；代码已通过 GitHub API 在线提交并记录于 7.2 节。",
+      "newText": "JMeter 单独执行 100 次请求，HTTP/业务成功率 100%，错误率 0%。禅道 22.7 已完成产品、项目、迭代、构建、24条用例、系统测试单与2个缺陷的完整闭环；测试单“V1.0.0 系统测试单（真实环境）”记录24/24通过、0失败并已关闭，真实截图与结构化证据见附录C及 runtime-logs/zentao-results.json。代码已通过 GitHub API 在线提交并记录于 7.2 节。"
+    },
+    {
+      "oldText": "上述设计已通过 18 个单元测试、68 项端到端联调、真实定时过期扫描、50 并发锁定验证、JMeter 100 请求压测与全量 Maven 打包。项目仍属于课程设计级实现，尚未接入 JWT、前端页面、Seata、Redis；禅道因环境未部署未执行；代码已通过 GitHub 线上仓库完成真实提交，版本记录见 7.2 节。",
+      "newText": "上述设计已通过 18 个单元测试、68 项端到端联调、真实定时过期扫描、50 并发锁定验证、JMeter 100 请求压测、全量 Maven 打包，并在禅道 22.7 中完成5个模块、24条用例、系统测试单与2个真实缺陷的回归闭环。项目仍属于课程设计级实现，尚未接入 JWT、前端页面、Seata、Redis；代码已通过 GitHub 线上仓库完成真实提交，版本记录见 7.2 节。"
+    },
+    {
+      "oldText": "本次实训的主要技术难点包括：Spring Boot 3.2.4、Spring Cloud 2023.0.1 与 Spring Cloud Alibaba 2023.0.1.0 的版本兼容；Spring Cloud Gateway 必须基于 WebFlux 而不能引入 spring-boot-starter-web；OpenFeign 调用超时后的状态确认与安全补偿；MyBatis-Plus 分页与单条条件更新；以及 IntelliJ 多模块 Maven 工程识别和源码根配置。联调中还定位并修复了统计服务 Feign 页大小 500 超过分页接口 @Max(100) 的真实缺陷，最终完成编译、单元测试、68 项端到端联调与 JMeter 压测。",
+      "newText": "本次实训的主要技术难点包括：Spring Boot 3.2.4、Spring Cloud 2023.0.1 与 Spring Cloud Alibaba 2023.0.1.0 的版本兼容；Spring Cloud Gateway 必须基于 WebFlux 而不能引入 spring-boot-starter-web；OpenFeign 调用超时后的状态确认与安全补偿；MyBatis-Plus 分页与单条条件更新；以及 IntelliJ 多模块 Maven 工程识别和源码根配置。联调中还定位并修复了统计服务 Feign 页大小 500 超过分页接口 @Max(100) 的真实缺陷，最终完成编译、单元测试、68 项端到端联调、JMeter 压测，并在禅道 22.7 中完成 24 条用例全部通过与 2 个缺陷的回归闭环。"
+    },
+    {
+      "oldText": "在职业素养方面，我认识到微服务设计不仅是拆分服务，更要清晰划分数据所有权、明确接口契约、处理失败路径并保留可核验证据。安全上应坚持密码哈希、最小权限和配置脱敏；诚信上不伪造测试、截图或提交记录；使用开源框架时需遵守 Apache 2.0、MIT、EPL 等许可证并注明来源。后续将继续补充 JWT 鉴权、Vue 前端、可靠消息/分布式事务、禅道缺陷管理和链路追踪，提升工程化水平。",
+      "newText": "在职业素养方面，我认识到微服务设计不仅是拆分服务，更要清晰划分数据所有权、明确接口契约、处理失败路径并保留可核验证据。安全上应坚持密码哈希、最小权限和配置脱敏；诚信上不伪造测试、截图或提交记录；使用开源框架时需遵守 Apache 2.0、MIT、EPL 等许可证并注明来源。本次已实际完成禅道测试单执行、缺陷登记和回归验证，后续将继续补充 JWT 鉴权、Vue 前端、可靠消息/分布式事务、自动化测试扩展和链路追踪，提升工程化水平。"
+    }
+  ],
+  "checklistValue": "■ JUnit18项、68项联调、JMeter100请求、禅道24/24用例与2项缺陷回归均完成",
+  "appendixTitle": "附录C 禅道22.7测试与缺陷管理真实记录",
+  "appendixIntro": "以下截图均于2026年12月15日通过Chrome 158无头浏览器，在已登录的禅道22.7本机会话中直接截取。界面数据来自禅道真实数据库，未使用合成页面。禅道服务地址为 http://127.0.0.1/zentao，产品、项目、迭代、构建、测试单、用例执行结果与缺陷状态流转均已真实写入。",
+  "appendixSections": [
+    {
+      "heading": "C.1 禅道项目与测试迭代",
+      "file": "zentao-project.png",
+      "caption": "图C-1 禅道22.7项目视图真实截图：项目为“校园活动与场馆预约平台微服务实训”，关联V1.0核心功能测试迭代，历史记录包含测试单完成与缺陷解决活动。截取时间：2026-12-15 22:16:07"
+    },
+    {
+      "heading": "C.2 测试用例库（5个模块、24条用例）",
+      "file": "zentao-testcases.png",
+      "caption": "图C-2 禅道测试用例库真实截图：用户管理、场馆管理、预约管理、评价统计、集成部署5个模块，共24条用例，列表显示执行结果“通过”。截取时间：2026-12-15 22:16:11"
+    },
+    {
+      "heading": "C.3 系统测试单详情",
+      "file": "zentao-testtask.png",
+      "caption": "图C-3 禅道“V1.0.0 系统测试单（真实环境）”详情截图：关联提测构建V1.0.0、执行迭代V1.0核心功能测试迭代，测试单状态已关闭，记录中包含24条用例全部通过与缺陷回归说明。截取时间：2026-12-15 22:16:16"
+    },
+    {
+      "heading": "C.4 测试单执行结果（24/24通过）",
+      "file": "zentao-testtask-cases.png",
+      "caption": "图C-4 禅道测试单执行结果真实截图：共24条用例、每页100条，逐条显示执行时间及“通过”结果，失败0条。截取时间：2026-12-15 22:16:21"
+    },
+    {
+      "heading": "C.5 缺陷列表与回归状态",
+      "file": "zentao-bugs.png",
+      "caption": "图C-5 禅道缺陷列表真实截图：BUG-3（统计分页500超限）与BUG-4（Gateway actuator默认关闭）均已解决，状态列显示“已解决”。截取时间：2026-12-15 22:16:26"
+    },
+    {
+      "heading": "C.6 真实缺陷详情与修复记录",
+      "file": "zentao-bug-detail.png",
+      "caption": "图C-6 禅道BUG-3详情真实截图：完整记录复现步骤、根因、PAGE_SIZE由500调整为100的修复措施，以及68/68联调回归结论。截取时间：2026-12-15 22:16:30"
+    }
+  ],
+  "appendixClosing": "说明：禅道测试数据、测试单状态、缺陷编号与回归结果可通过 runtime-logs/zentao-results.json 复核；本报告未写入禅道密码或其他临时凭据。"
+}

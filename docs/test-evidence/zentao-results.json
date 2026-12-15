@@ -1,0 +1,66 @@
+{
+    "executedAt":  "2026-12-15 22:13:29",
+    "baseUrl":  "http://127.0.0.1/zentao",
+    "productId":  1,
+    "projectId":  2,
+    "executionId":  3,
+    "buildId":  1,
+    "testTaskId":  1,
+    "testTaskName":  "V1.0.0 系统测试单（真实环境）",
+    "testTaskStatus":  "done",
+    "moduleCount":  5,
+    "testCaseCount":  24,
+    "linkedRunCount":  24,
+    "passedCount":  24,
+    "failedCount":  0,
+    "bugIds":  {
+                   "BUG-STATS-PAGE":  3,
+                   "BUG-GATEWAY-ACTUATOR":  4
+               },
+    "bugs":  [
+                 {
+                     "id":  4,
+                     "title":  "Gateway actuator 路由端点默认关闭导致 /actuator/gateway/routes 返回 404",
+                     "status":  "resolved",
+                     "resolution":  "fixed",
+                     "severity":  3,
+                     "pri":  3,
+                     "type":  "config"
+                 },
+                 {
+                     "id":  3,
+                     "title":  "统计概览接口因 Feign 分页大小 500 超过接口上限 100 返回 503",
+                     "status":  "resolved",
+                     "resolution":  "fixed",
+                     "severity":  2,
+                     "pri":  2,
+                     "type":  "codeerror"
+                 }
+             ],
+    "evidence":  {
+                     "junitTests":  18,
+                     "integrationChecks":  68,
+                     "integrationPassed":  68,
+                     "jmeterRequests":  100,
+                     "jmeterErrors":  0,
+                     "integrationResultsFile":  "runtime-logs/integration-results.json",
+                     "jmeterSummaryFile":  "runtime-logs/jmeter-summary.json"
+                 },
+    "log":  [
+                "[22:13:23] Starting ZenTao setup at http://127.0.0.1/zentao.",
+                "[22:13:24] REST API login succeeded.",
+                "[22:13:24] Using product id=1.",
+                "[22:13:24] Using project id=2.",
+                "[22:13:25] Using execution id=3.",
+                "[22:13:25] Using build id=1.",
+                "[22:13:25] Using test task id=1.",
+                "[22:13:26] Web session login succeeded.",
+                "[22:13:27] All test cases are already linked.",
+                "[22:13:27] All linked cases already have pass results.",
+                "[22:13:28] Test task is already completed.",
+                "[22:13:28] Using bug \u0027统计概览接口因 Feign 分页大小 500 超过接口上限 100 返回 503\u0027 id=3.",
+                "[22:13:28] Bug id=3 is already resolved/closed.",
+                "[22:13:28] Using bug \u0027Gateway actuator 路由端点默认关闭导致 /actuator/gateway/routes 返回 404\u0027 id=4.",
+                "[22:13:29] Bug id=4 is already resolved/closed."
+            ]
+}

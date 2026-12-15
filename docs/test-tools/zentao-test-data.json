@@ -1,0 +1,439 @@
+{
+  "productName": "校园活动与场馆预约平台",
+  "productDesc": "校园活动与场馆预约平台微服务课程设计项目",
+  "projectName": "校园活动与场馆预约平台微服务实训",
+  "projectBegin": "2026-12-01",
+  "projectEnd": "2026-12-31",
+  "executionName": "V1.0核心功能测试迭代",
+  "executionBegin": "2026-12-01",
+  "executionEnd": "2026-12-31",
+  "executionDays": 23,
+  "buildName": "V1.0.0",
+  "buildDate": "2026-12-15",
+  "buildScmPath": "https://github.com/zqw565/campus-venue-parent",
+  "buildDesc": "校园活动与场馆预约平台 V1.0.0 真实测试构建",
+  "testTaskName": "V1.0.0 系统测试单（真实环境）",
+  "testTaskBegin": "2026-12-15",
+  "testTaskEnd": "2026-12-16",
+  "testTaskDesc": "基于 JUnit 5、68 项真实全链路联调与 JMeter 5.6.3 压测结果执行，覆盖用户、场馆、预约、评价统计与网关。",
+  "testTaskCloseComment": "24 条功能与集成用例全部通过，真实缺陷 2 项均已修复并完成回归验证。回归依据：mvn test 18 项通过，全链路联调 68/68 通过，JMeter 100 次请求错误率 0%。",
+  "modules": [
+    { "key": "user", "name": "用户管理" },
+    { "key": "venue", "name": "场馆管理" },
+    { "key": "reservation", "name": "预约管理" },
+    { "key": "feedback", "name": "评价统计" },
+    { "key": "integration", "name": "集成部署" }
+  ],
+  "testCases": [
+    {
+      "key": "UT-TC01",
+      "module": "user",
+      "title": "TC01 合法注册：密码以 BCrypt 存储且返回脱敏 VO",
+      "type": "unit",
+      "pri": 2,
+      "precondition": "user-service 单元测试环境已就绪，待注册用户名和学号均未被占用。",
+      "steps": [
+        "调用 UserService.register 提交合法注册信息。",
+        "检查数据库保存对象和返回的 UserVO。"
+      ],
+      "expects": [
+        "注册成功，creditScore=100、status=1。",
+        "password 为 BCrypt 哈希，UserVO 不包含 password 字段。"
+      ],
+      "evidence": "UserServiceTest#tc01_registerSuccess"
+    },
+    {
+      "key": "UT-TC02A",
+      "module": "user",
+      "title": "TC02 重复用户名注册失败",
+      "type": "unit",
+      "pri": 2,
+      "precondition": "系统中已经存在相同的 username。",
+      "steps": [
+        "使用已存在的 username 调用注册逻辑。"
+      ],
+      "expects": [
+        "抛出 BusinessException，提示用户名已存在，不执行 insert。"
+      ],
+      "evidence": "UserServiceTest#tc02_duplicateUsernameFails"
+    },
+    {
+      "key": "UT-TC02B",
+      "module": "user",
+      "title": "TC02 重复学号注册失败",
+      "type": "unit",
+      "pri": 2,
+      "precondition": "系统中已经存在相同的 studentNo。",
+      "steps": [
+        "使用已存在的 studentNo 调用注册逻辑。"
+      ],
+      "expects": [
+        "抛出 BusinessException，提示学号已存在，不执行 insert。"
+      ],
+      "evidence": "UserServiceTest#tc02_duplicateStudentNoFails"
+    },
+    {
+      "key": "UT-TC03",
+      "module": "user",
+      "title": "TC03 错误密码登录失败",
+      "type": "unit",
+      "pri": 2,
+      "precondition": "目标用户处于启用状态。",
+      "steps": [
+        "使用正确用户名和错误密码调用登录逻辑。"
+      ],
+      "expects": [
+        "抛出 BusinessException，提示用户名或密码错误，不返回用户信息。"
+      ],
+      "evidence": "UserServiceTest#tc03_wrongPasswordLoginFails"
+    },
+    {
+      "key": "UT-TC04",
+      "module": "venue",
+      "title": "TC04 有效用户发布场馆成功，初始状态 PENDING_AUDIT",
+      "type": "unit",
+      "pri": 2,
+      "precondition": "Feign 返回用户存在且 status=1，分类存在。",
+      "steps": [
+        "调用 VenueService.createVenue 提交合法场馆信息。",
+        "检查保存后的状态、容量与费用。"
+      ],
+      "expects": [
+        "保存成功，状态为 PENDING_AUDIT。",
+        "capacity、fee 与请求一致，返回 VenueVO。"
+      ],
+      "evidence": "VenueServiceTest#tc04_createVenueSuccess"
+    },
+    {
+      "key": "UT-TC05A",
+      "module": "venue",
+      "title": "TC05 非法容量参数校验失败",
+      "type": "unit",
+      "pri": 2,
+      "precondition": "准备了 capacity=0 的非法发布请求。",
+      "steps": [
+        "以 capacity=0 调用场馆发布逻辑。"
+      ],
+      "expects": [
+        "抛出 BusinessException 或参数校验异常，不调用用户 Feign。"
+      ],
+      "evidence": "VenueServiceTest#tc05_invalidCapacityFails"
+    },
+    {
+      "key": "UT-TC05B",
+      "module": "venue",
+      "title": "TC05 负费用参数校验失败",
+      "type": "unit",
+      "pri": 2,
+      "precondition": "准备了 fee=-0.01 的非法发布请求。",
+      "steps": [
+        "以 fee=-0.01 调用场馆发布逻辑。"
+      ],
+      "expects": [
+        "抛出 BusinessException 或参数校验异常，不保存场馆。"
+      ],
+      "evidence": "VenueServiceTest#tc05_negativeFeeFails"
+    },
+    {
+      "key": "UT-TC06",
+      "module": "venue",
+      "title": "TC06 管理员审核通过，场馆状态变为 AVAILABLE",
+      "type": "unit",
+      "pri": 2,
+      "precondition": "场馆状态为 PENDING_AUDIT，操作人角色为 ADMIN。",
+      "steps": [
+        "管理员调用场馆审核逻辑，pass=true。"
+      ],
+      "expects": [
+        "场馆状态由 PENDING_AUDIT 更新为 AVAILABLE。"
+      ],
+      "evidence": "VenueServiceTest#tc06_adminAuditPass"
+    },
+    {
+      "key": "UT-TC07",
+      "module": "reservation",
+      "title": "TC07 预约 AVAILABLE 场馆成功，场馆 LOCKED、预约 PENDING_AUDIT、金额取场馆服务",
+      "type": "unit",
+      "pri": 2,
+      "precondition": "用户信用分 100，场馆发布者与预约人不同，lock 返回 true。",
+      "steps": [
+        "调用 ReservationService.createReservation。",
+        "检查 remote lock 调用、预约状态与 feeSnapshot。"
+      ],
+      "expects": [
+        "lock 被调用，预约状态为 PENDING_AUDIT。",
+        "feeSnapshot=120.00，金额完全使用场馆服务返回值。"
+      ],
+      "evidence": "ReservationServiceTest#tc07_createReservationSuccess"
+    },
+    {
+      "key": "UT-TC08",
+      "module": "reservation",
+      "title": "TC08 预约自己发布的场馆失败",
+      "type": "unit",
+      "pri": 2,
+      "precondition": "预约人 ID 等于场馆 publisherId。",
+      "steps": [
+        "调用创建预约逻辑。"
+      ],
+      "expects": [
+        "抛出 BusinessException，提示不能预约自己发布的场馆，不调用 lock。"
+      ],
+      "evidence": "ReservationServiceTest#tc08_cannotReserveOwnVenue"
+    },
+    {
+      "key": "UT-TC09",
+      "module": "reservation",
+      "title": "TC09 信用分不足 60 的用户预约失败",
+      "type": "unit",
+      "pri": 2,
+      "precondition": "用户存在且 status=1，creditScore=59。",
+      "steps": [
+        "调用创建预约逻辑。"
+      ],
+      "expects": [
+        "抛出信用分不足异常，不访问场馆服务和 lock。"
+      ],
+      "evidence": "ReservationServiceTest#tc09_lowCreditCannotReserve"
+    },
+    {
+      "key": "UT-TC10",
+      "module": "reservation",
+      "title": "TC10 预约审核通过并签到，状态变为 CHECKED_IN",
+      "type": "unit",
+      "pri": 2,
+      "precondition": "预约状态为 PENDING_AUDIT。",
+      "steps": [
+        "管理员审核预约 pass=true。",
+        "预约人执行签到。"
+      ],
+      "expects": [
+        "状态依次由 PENDING_AUDIT 转为 APPROVED、CHECKED_IN。"
+      ],
+      "evidence": "ReservationServiceTest#tc10_auditPassAndCheckin"
+    },
+    {
+      "key": "UT-TC11",
+      "module": "reservation",
+      "title": "TC11 预约完成，预约 COMPLETED，场馆 FINISHED",
+      "type": "unit",
+      "pri": 2,
+      "precondition": "预约状态为 CHECKED_IN，场馆 finish 返回 true。",
+      "steps": [
+        "调用预约完成逻辑。",
+        "检查预约状态并验证 venue finish 调用。"
+      ],
+      "expects": [
+        "预约状态为 COMPLETED，venue finish 被成功调用。"
+      ],
+      "evidence": "ReservationServiceTest#tc11_completeReservationFinishesVenue"
+    },
+    {
+      "key": "UT-TC12",
+      "module": "reservation",
+      "title": "TC12 取消预约，预约 CANCELLED，场馆恢复 AVAILABLE",
+      "type": "unit",
+      "pri": 2,
+      "precondition": "预约状态为 APPROVED，venue unlock 返回 true。",
+      "steps": [
+        "调用取消预约逻辑。"
+      ],
+      "expects": [
+        "预约状态为 CANCELLED，venue unlock 使用同一预约单号完成释放。"
+      ],
+      "evidence": "ReservationServiceTest#tc12_cancelReservationUnlocksVenue"
+    },
+    {
+      "key": "UT-COMP-01",
+      "module": "reservation",
+      "title": "补偿场景：预约保存失败时仅释放属于本预约单号的场馆锁定",
+      "type": "unit",
+      "pri": 1,
+      "precondition": "场馆 lock 成功，ReservationMapper.insert 抛出数据库异常。",
+      "steps": [
+        "执行创建预约，使本地保存失败。",
+        "检查 Feign unlock 调用参数。"
+      ],
+      "expects": [
+        "使用同一 venueId 与 reservationNo 调用 unlock 补偿。",
+        "向调用方返回 BusinessException，不留下永久锁。"
+      ],
+      "evidence": "ReservationServiceTest#createFailureCompensatesLock"
+    },
+    {
+      "key": "UT-TC13",
+      "module": "feedback",
+      "title": "TC13 对未完成预约评价失败",
+      "type": "unit",
+      "pri": 2,
+      "precondition": "预约状态为 APPROVED，尚不是 COMPLETED。",
+      "steps": [
+        "提交评价请求。"
+      ],
+      "expects": [
+        "抛出 BusinessException，提示仅已完成预约可评价，不执行 insert。"
+      ],
+      "evidence": "FeedbackServiceTest#tc13_feedbackOnUnfinishedReservationFails"
+    },
+    {
+      "key": "UT-TC14",
+      "module": "feedback",
+      "title": "TC14 对已完成预约评价成功，venueId 取自预约详情",
+      "type": "unit",
+      "pri": 2,
+      "precondition": "预约状态为 COMPLETED，预约 userId 与当前用户一致，且尚未评价。",
+      "steps": [
+        "提交 score=5 的评价。",
+        "检查保存结果。"
+      ],
+      "expects": [
+        "评价保存成功，venueId 来自预约详情，返回 FeedbackVO。"
+      ],
+      "evidence": "FeedbackServiceTest#tc14_feedbackOnCompletedReservationSucceeds"
+    },
+    {
+      "key": "UT-TC15",
+      "module": "feedback",
+      "title": "TC15 统计概览接口返回 ECharts 可用的概览 JSON 数据",
+      "type": "unit",
+      "pri": 2,
+      "precondition": "存在 1 条 COMPLETED 预约、1 个场馆、平均分 4.50。",
+      "steps": [
+        "调用统计概览聚合逻辑。",
+        "检查概览字段和 JSON 序列化结果。"
+      ],
+      "expects": [
+        "totalReservations=1、totalVenues=1、checkinRate=100.0、avgScore=4.50。",
+        "返回结构可直接用于 ECharts。"
+      ],
+      "evidence": "StatsServiceTest#tc15_overviewReturnsEchartsFriendlyData"
+    },
+    {
+      "key": "IT-01",
+      "module": "integration",
+      "title": "IT01 真实登录、注册与信用分扣减",
+      "type": "feature",
+      "pri": 1,
+      "precondition": "MySQL 8.0.34、Nacos 2.3.2 与 5 个微服务全部启动，Gateway 可访问。",
+      "steps": [
+        "使用 student1、teacher1、admin 登录验证 BCrypt 校验。",
+        "注册新用户并通过内部接口扣减 50 信用分。"
+      ],
+      "expects": [
+        "三个初始账号登录成功。",
+        "新用户默认 creditScore=100，扣减后为 50。"
+      ],
+      "evidence": "runtime-logs/integration-results.json"
+    },
+    {
+      "key": "IT-02",
+      "module": "integration",
+      "title": "IT02 预约全链路与统计",
+      "type": "feature",
+      "pri": 1,
+      "precondition": "真实环境中已存在有效用户、分类与 AVAILABLE 场馆。",
+      "steps": [
+        "依次执行发布、审核、预约、预约审核、签到、完成、评价。",
+        "调用平均分、概览、趋势、场馆使用量、评分分布与快照接口。"
+      ],
+      "expects": [
+        "预约 COMPLETED，场馆 FINISHED，费用快照取服务端值。",
+        "平均分 5.00，ECharts categories/values 结构完整，快照写入成功。"
+      ],
+      "evidence": "runtime-logs/integration-results.json"
+    },
+    {
+      "key": "IT-03",
+      "module": "integration",
+      "title": "IT03 自助预约受限、低信用、重复评价与取消/审核拒绝解锁",
+      "type": "feature",
+      "pri": 1,
+      "precondition": "准备不同发布者场馆、低信用用户和可取消预约。",
+      "steps": [
+        "尝试预约自己发布的场馆与信用分低于 60 的用户。",
+        "验证重复评价与未完成预约评价拦截。",
+        "取消预约并由管理员拒绝另一笔预约。"
+      ],
+      "expects": [
+        "非法请求返回 400/403/409 业务错误。",
+        "取消或拒绝后预约为 CANCELLED，场馆恢复 AVAILABLE。"
+      ],
+      "evidence": "runtime-logs/integration-results.json"
+    },
+    {
+      "key": "IT-04",
+      "module": "integration",
+      "title": "IT04 50 并发场馆原子锁定",
+      "type": "feature",
+      "pri": 1,
+      "precondition": "目标场馆状态为 AVAILABLE，并发发送相同房间的 lock 请求。",
+      "steps": [
+        "同时发送 50 个 PUT /api/venues/{id}/lock 请求。",
+        "统计成功数和锁定单号，再由获胜单号解锁。"
+      ],
+      "expects": [
+        "successCount=1，其余 49 个被冲突拒绝。",
+        "锁定单号匹配且 unlock 后恢复 AVAILABLE。"
+      ],
+      "evidence": "runtime-logs/integration-results.json"
+    },
+    {
+      "key": "IT-05",
+      "module": "integration",
+      "title": "IT05 用户禁用、场馆完整生命周期、角色与归属校验",
+      "type": "feature",
+      "pri": 1,
+      "precondition": "准备管理员、普通用户与待审核/可下架场馆。",
+      "steps": [
+        "禁用及重新启用用户，验证禁用用户发布与预约被拒绝。",
+        "执行分类新增、场馆修改、审核拒绝、下架、重新提交、删除。",
+        "使用非管理员审核和非发布者修改尝试越权。"
+      ],
+      "expects": [
+        "禁用用户无法登录、发布或预约。",
+        "角色与归属校验有效，越权返回 403，删除后详情返回 404。"
+      ],
+      "evidence": "runtime-logs/integration-results.json"
+    },
+    {
+      "key": "IT-06",
+      "module": "integration",
+      "title": "IT06 预约审核拒绝、终态保护与真实 @Scheduled 过期扫描",
+      "type": "feature",
+      "pri": 1,
+      "precondition": "已启动 reservation-service，并创建过去开始时间的 APPROVED 预约。",
+      "steps": [
+        "管理员审核拒绝预约，检查场馆解锁。",
+        "尝试变更已取消或已完成预约状态。",
+        "等待真实 @Scheduled 定时任务扫描并自动取消过期预约。"
+      ],
+      "expects": [
+        "拒绝后场馆恢复 AVAILABLE。",
+        "终态变更返回 409；定时任务自动将过期预约置为 CANCELLED 并解锁场馆。"
+      ],
+      "evidence": "runtime-logs/integration-results.json"
+    }
+  ],
+  "bugs": [
+    {
+      "key": "BUG-STATS-PAGE",
+      "title": "统计概览接口因 Feign 分页大小 500 超过接口上限 100 返回 503",
+      "severity": 2,
+      "pri": 2,
+      "type": "codeerror",
+      "steps": "[步骤] 调用 GET /api/stats/overview，统计服务通过 Feign 分页拉取预约与场馆数据。[结果] 远程分页接口触发 @Max(100) 参数校验并返回 503，前端无法获得统计概览。[期望] 统计服务使用合法分页上限并成功返回 totalReservations、totalVenues、checkinRate、avgScore。",
+      "resolution": "fixed",
+      "comment": "根因：StatsServiceImpl.PAGE_SIZE=500，而 reservation/venue 分页接口上限为 100。修复：将 PAGE_SIZE 调整为 100 并保留分页循环聚合逻辑，更新 StatsServiceTest 后重新打包部署。回归：统计概览、趋势、场馆使用量、评分分布与快照均返回 200，68/68 全链路检查通过。"
+    },
+    {
+      "key": "BUG-GATEWAY-ACTUATOR",
+      "title": "Gateway actuator 路由端点默认关闭导致 /actuator/gateway/routes 返回 404",
+      "severity": 3,
+      "pri": 3,
+      "type": "config",
+      "steps": "[步骤] 启动 gateway-service，访问 GET /actuator/gateway/routes。[结果] actuator 根端点可访问且包含 gateway，但 gateway/routes 返回 404，无法核验 lb:// 路由。[期望] 启用 Spring Cloud Gateway actuator 端点并返回 6 条 lb:// 路由。",
+      "resolution": "fixed",
+      "comment": "根因：Spring Cloud Gateway 4.1.2 的 management.endpoint.gateway.enabled 默认 false。修复：在 gateway-service application.yml 中显式配置 management.endpoint.gateway.enabled=true，并在暴露端点中加入 gateway。回归：重启后 /actuator/gateway/routes 返回 6 条 lb:// 路由；CORS 预检返回 200；Gateway 日志过滤器工作正常。"
+    }
+  ]
+}

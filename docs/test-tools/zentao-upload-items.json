@@ -1,0 +1,21 @@
+[
+  { "local": "campus-venue-parent/README.md", "repo": "README.md" },
+  { "local": "campus-venue-parent/docs/课程设计报告.md", "repo": "docs/课程设计报告.md" },
+  { "local": "微服务架构系统开发综合实训_学生项目设计报告_校园活动与场馆预约平台.docx", "repo": "docs/微服务架构系统开发综合实训_学生项目设计报告_校园活动与场馆预约平台.docx" },
+  { "local": "runtime-logs/zentao-results.json", "repo": "docs/test-evidence/zentao-results.json" },
+  { "local": "report-assets/screenshots/zentao-manifest.json", "repo": "docs/test-evidence/zentao-manifest.json" },
+  { "local": "report-assets/screenshots/zentao-project.png", "repo": "docs/test-evidence/screenshots/zentao-project.png" },
+  { "local": "report-assets/screenshots/zentao-testcases.png", "repo": "docs/test-evidence/screenshots/zentao-testcases.png" },
+  { "local": "report-assets/screenshots/zentao-testtask.png", "repo": "docs/test-evidence/screenshots/zentao-testtask.png" },
+  { "local": "report-assets/screenshots/zentao-testtask-cases.png", "repo": "docs/test-evidence/screenshots/zentao-testtask-cases.png" },
+  { "local": "report-assets/screenshots/zentao-bugs.png", "repo": "docs/test-evidence/screenshots/zentao-bugs.png" },
+  { "local": "report-assets/screenshots/zentao-bug-detail.png", "repo": "docs/test-evidence/screenshots/zentao-bug-detail.png" },
+  { "local": "report-tools/RunZenTaoTest.ps1", "repo": "docs/test-tools/RunZenTaoTest.ps1" },
+  { "local": "report-tools/CaptureZenTaoScreenshots.ps1", "repo": "docs/test-tools/CaptureZenTaoScreenshots.ps1" },
+  { "local": "report-tools/UpdateReportWithZenTao.ps1", "repo": "docs/test-tools/UpdateReportWithZenTao.ps1" },
+  { "local": "report-tools/UploadZenTaoToGitHub.ps1", "repo": "docs/test-tools/UploadZenTaoToGitHub.ps1" },
+  { "local": "report-tools/zentao-test-data.json", "repo": "docs/test-tools/zentao-test-data.json" },
+  { "local": "report-tools/zentao-capture-data.json", "repo": "docs/test-tools/zentao-capture-data.json" },
+  { "local": "report-tools/zentao-report-update.json", "repo": "docs/test-tools/zentao-report-update.json" },
+  { "local": "report-tools/zentao-upload-items.json", "repo": "docs/test-tools/zentao-upload-items.json" }
+]

@@ -9,6 +9,7 @@
 - `mvn clean package`：5 个可执行 Spring Boot JAR 全部生成。
 - 真实端到端联调：在 MySQL 8.0.34 + Nacos 2.3.2 环境完成 68/68 项检查，覆盖登录、注册、用户启用/禁用、分类管理、场馆修改/审核拒绝/下架/删除、预约全链路、未完成评价拒绝、终态保护、统计聚合、真实 `@Scheduled` 自动取消过期预约与 50 并发原子锁定。
 - JMeter 5.6.3 实测：50 线程、5 秒 Ramp-Up、每线程 2 次循环，共 100 次请求；吞吐量 20.59 请求/s，平均响应 71.52 ms，P95 605.90 ms，错误率 0%。
+- 禅道 22.7 实测：建立“校园活动与场馆预约平台”产品、测试项目与 V1.0 迭代，维护 5 个用例模块、24 条测试用例和 1 个系统测试单；24/24 条通过、0 条失败，登记并修复回归 2 个真实缺陷（BUG-3、BUG-4）。
 - 运行态冒烟测试：禁用 Nacos 注册并延迟数据库建连后，5 个 JAR 均成功启动，4 个业务服务的 Swagger/OpenAPI 端点返回 200。
 - Gateway 冒烟测试：健康检查 `UP`，6 条 `lb://` 路由正确加载，CORS 预检返回 200，全局日志过滤器正常输出。
 - 初始化密码 `123456` 的 BCrypt 哈希已使用 `BCryptPasswordEncoder(10)` 生成并验证匹配。
@@ -798,6 +799,34 @@ POST http://localhost:8080/api/reservations/expire-scan
 
 ---
 
+## 禅道 22.7 测试与缺陷跟踪
+
+测试环境：本机禅道 22.7（`http://127.0.0.1/zentao`）+ Chrome 158 + Windows 11。
+
+禅道中实际建立的测试资产：
+
+| 对象 | 实际记录 |
+| --- | --- |
+| 产品 | 校园活动与场馆预约平台（ID 1） |
+| 项目/迭代 | 校园活动与场馆预约平台微服务实训（项目 ID 2）/ V1.0核心功能测试迭代（执行 ID 3） |
+| 提测构建 | V1.0.0（构建 ID 1），SCM 地址为 GitHub 仓库 |
+| 测试用例 | 5 个模块（用户管理、场馆管理、预约管理、评价统计、集成部署），共 24 条 |
+| 系统测试单 | V1.0.0 系统测试单（真实环境）（ID 1），24 条全部执行并通过，最终状态为已完成/已关闭 |
+| 缺陷 | BUG-3 统计分页 500 超限导致 503；BUG-4 Gateway actuator 路由端点默认关闭导致 404；均状态为已解决（fixed）并完成回归 |
+
+测试结果与证据：
+
+- 结构化结果：本地工作区 `runtime-logs/zentao-results.json`；GitHub 归档 `docs/test-evidence/zentao-results.json`
+- 截图清单：本地工作区 `report-assets/screenshots/zentao-manifest.json`；GitHub 归档 `docs/test-evidence/zentao-manifest.json`
+- 真实界面截图 6 张：项目视图、24 条用例库、测试单详情、24/24 执行结果、缺陷列表、BUG-3 修复详情，归档于 `docs/test-evidence/screenshots/zentao-*.png`
+- 报告已写入第 5.4 节、第 9 章测试结论、附录自查清单和附录 C；报告中不保存禅道账号、密码或临时 Token
+
+可复现脚本位于工作区 `report-tools/` 并同步归档到本仓库 `docs/test-tools/`：`RunZenTaoTest.ps1`、`CaptureZenTaoScreenshots.ps1`、`UpdateReportWithZenTao.ps1`。脚本通过环境变量 `ZENTAO_PASSWORD` 获取临时密码，不在源码中硬编码凭据。
+
+如需从模板重新生成完整报告，顺序为：`FillReport.ps1` → `AppendScreenshotsToReport.ps1` → `UpdateReportWithZenTao.ps1`；最后一步负责写入禅道结果表、正文结论和附录 C，因此不要跳过。
+
+---
+
 ## 15. 常见启动错误排查
 
 ### 15.1 Gateway 与 Spring MVC 冲突
@@ -873,4 +902,4 @@ mvn -pl gateway-service dependency:tree
 
 ## 课程设计报告
 
-已提供可直接扩展、排版后用于提交的报告初稿：[docs/课程设计报告.md](docs/课程设计报告.md)。
+已提供可直接扩展、排版后用于提交的报告稿：[docs/课程设计报告.md](docs/课程设计报告.md)。最终 Word 报告（含真实运行截图、禅道 22.7 测试截图及缺陷回归记录）归档在 `docs/` 下。

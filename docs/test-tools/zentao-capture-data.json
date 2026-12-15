@@ -1,0 +1,40 @@
+[
+  {
+    "file": "zentao-project.png",
+    "url": "http://127.0.0.1/zentao/project-view-2.html",
+    "waitMs": 3500,
+    "note": "禅道 22.7 项目视图真实截图：校园活动与场馆预约平台微服务实训项目，关联 V1.0 核心功能测试迭代。"
+  },
+  {
+    "file": "zentao-testcases.png",
+    "url": "http://127.0.0.1/zentao/testcase-browse-1-0-all-0--sort_asc,id_desc-0-100-1.html",
+    "waitMs": 3500,
+    "note": "禅道测试用例库真实截图：用户管理、场馆管理、预约管理、评价统计、集成部署 5 个模块，共 24 条功能与集成用例。"
+  },
+  {
+    "file": "zentao-testtask.png",
+    "url": "http://127.0.0.1/zentao/testtask-view-1.html",
+    "waitMs": 3500,
+    "note": "禅道 V1.0.0 系统测试单（真实环境）详情截图：测试单已完成，关联 24 条用例。"
+  },
+  {
+    "file": "zentao-testtask-cases.png",
+    "url": "http://127.0.0.1/zentao/testtask-cases-1-all-0-id_desc-0-100-1.html",
+    "waitMs": 4500,
+    "width": 1920,
+    "height": 1000,
+    "note": "禅道测试单执行结果真实截图：24 条用例全部执行，24 条通过、0 条失败。"
+  },
+  {
+    "file": "zentao-bugs.png",
+    "url": "http://127.0.0.1/zentao/bug-browse-1-0-all-0-id_desc-0-100-1.html",
+    "waitMs": 3500,
+    "note": "禅道缺陷列表真实截图：登记统计分页上限与 Gateway actuator 两项真实缺陷，均已修复并回归，状态为已解决。"
+  },
+  {
+    "file": "zentao-bug-detail.png",
+    "url": "http://127.0.0.1/zentao/bug-view-3.html",
+    "waitMs": 3500,
+    "note": "禅道缺陷详情真实截图：统计概览 Feign 分页 500 超限问题，记录复现步骤、根因修复和 68/68 回归说明。"
+  }
+]
