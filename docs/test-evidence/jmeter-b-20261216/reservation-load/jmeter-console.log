@@ -1,0 +1,25 @@
+﻿WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Dec 16, 2026 8:26:19 PM java.util.prefs.WindowsPreferences <init>
+WARNING: Could not create windows registry node Software\JavaSoft\Prefs\org at root 0x80c. Windows RegCreateKeyEx(...) returned error code 5.
+Dec 16, 2026 8:26:19 PM java.util.prefs.WindowsPreferences WindowsRegOpenKey1
+WARNING: Trying to recreate Windows registry node Software\JavaSoft\Prefs\org at root 0xffffffff80000001.
+Dec 16, 2026 8:26:19 PM java.util.prefs.WindowsPreferences openKey
+WARNING: Could not open windows registry node Software\JavaSoft\Prefs\org at root 0xffffffff80000001. Windows RegOpenKey(...) returned error code 2.
+Dec 16, 2026 8:26:19 PM java.util.prefs.WindowsPreferences WindowsRegOpenKey1
+WARNING: Trying to recreate Windows registry node Software\JavaSoft\Prefs\org\apache at root 0xffffffff80000001.
+Dec 16, 2026 8:26:19 PM java.util.prefs.WindowsPreferences openKey
+WARNING: Could not open windows registry node Software\JavaSoft\Prefs\org\apache at root 0xffffffff80000001. Windows RegOpenKey(...) returned error code 2.
+Dec 16, 2026 8:26:19 PM java.util.prefs.WindowsPreferences WindowsRegOpenKey1
+WARNING: Trying to recreate Windows registry node Software\JavaSoft\Prefs\org\apache\jmeter at root 0xffffffff80000001.
+Dec 16, 2026 8:26:19 PM java.util.prefs.WindowsPreferences openKey
+WARNING: Could not open windows registry node Software\JavaSoft\Prefs\org\apache\jmeter at root 0xffffffff80000001. Windows RegOpenKey(...) returned error code 2.
+Creating summariser <summary>
+Created the tree successfully using D:\SpringBoot\ʵѵ\campus-venue-parent\docs\jmeter\reservation-load-test.jmx
+Starting standalone test @ 2026 Dec 16 20:26:24 CST (1797423984904)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary =    100 in 00:00:05 =   20.3/s Avg:    12 Min:     8 Max:    45 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 16 20:26:29 CST (1797423989904)
+... end of run

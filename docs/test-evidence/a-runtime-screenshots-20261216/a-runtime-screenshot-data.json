@@ -1,0 +1,33 @@
+{
+    "runId":  "20261216130945",
+    "capturedAt":  "2026-12-16 13:11:04",
+    "environment":  "Windows 11 + JDK 17.0.12 + MySQL 8.0.34 isolated + Nacos 2.3.2 standalone + 5 running services",
+    "userStatusResponse":  {
+                               "httpStatus":  200,
+                               "code":  200,
+                               "message":  "success",
+                               "data":  {
+                                            "id":  1,
+                                            "status":  1,
+                                            "role":  "STUDENT",
+                                            "creditScore":  100
+                                        },
+                               "raw":  "{\"code\":200,\"message\":\"success\",\"data\":{\"id\":1,\"status\":1,\"role\":\"STUDENT\",\"creditScore\":100}}"
+                           },
+    "screenshots":  [
+                        {
+                            "file":  "user-service-swagger.png",
+                            "url":  "http://127.0.0.1:8081/swagger-ui/index.html",
+                            "note":  "user-service Swagger UI 真实页面",
+                            "capturedAt":  "2026-12-16 13:11:02",
+                            "size":  89175
+                        },
+                        {
+                            "file":  "gateway-user-status-response.png",
+                            "url":  "http://127.0.0.1:8080/api/users/1/status",
+                            "note":  "经 Gateway 查询用户1状态、角色与信用分的真实 JSON 响应",
+                            "capturedAt":  "2026-12-16 13:11:03",
+                            "size":  8626
+                        }
+                    ]
+}

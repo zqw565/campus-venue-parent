@@ -1,0 +1,44 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261216125654
+Username: LAPTOP-V0DR033C\q
+RunAs User: LAPTOP-V0DR033C\q
+Configuration Name: 
+Machine: LAPTOP-V0DR033C (Microsoft Windows NT 10.0.22631.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\docs\test-tools\RunPublicIntegrationRerun.ps1 -ProjectRoot D:\SpringBoot\实训\campus-venue-parent -EvidenceSubdir docs\test-evidence\b-runtime-screenshots-20261216
+Process ID: 19556
+PSVersion: 5.1.22621.6133
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.22621.6133
+BuildVersion: 10.0.22621.6133
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+Waiting for @Scheduled expire scan (up to 100s) ...
+NACOS_SCREENSHOT_CAPTURED path=D:\SpringBoot\实训\campus-venue-parent\docs\test-evidence\b-runtime-screenshots-20261216\nacos-services-yjx144-20261216.png
+B_SCREENSHOT_CAPTURED file=reservation-service-swagger.png size=118708
+B_SCREENSHOT_CAPTURED file=feedback-service-swagger.png size=110847
+B_SCREENSHOT_CAPTURED file=gateway-reservation-response.png size=11256
+B_SCREENSHOT_CAPTURED file=gateway-stats-overview-response.png size=8856
+B_SCREENSHOT_DATA path=D:\SpringBoot\实训\campus-venue-parent\docs\test-evidence\b-runtime-screenshots-20261216\b-runtime-screenshot-data.json
+INTEGRATION_SUCCESS checks=68 passed=68 result=D:\SpringBoot\实训\campus-venue-parent\docs\test-evidence\b-runtime-screenshots-20261216\integration-results.json
+**********************
+Windows PowerShell transcript end
+End time: 20261216125815
+**********************

@@ -1,0 +1,18 @@
+{
+    "executedByAccount":  "yjx144",
+    "endpoint":  "GET /api/stats/overview",
+    "script":  "D:\\SpringBoot\\实训\\campus-venue-parent\\docs\\jmeter\\stats-overview-load-test.jmx",
+    "jtl":  "D:\\SpringBoot\\实训\\campus-venue-parent\\docs\\test-evidence\\jmeter-b-20261216\\feedback-stats-overview\\feedback-stats-overview.jtl",
+    "htmlReport":  "D:\\SpringBoot\\实训\\campus-venue-parent\\docs\\test-evidence\\jmeter-b-20261216\\feedback-stats-overview\\html-report",
+    "samples":  100,
+    "errors":  0,
+    "errorRatePercent":  0,
+    "throughputPerSec":  20.49,
+    "averageMs":  27.09,
+    "minMs":  21,
+    "p95Ms":  34,
+    "maxMs":  70,
+    "durationSec":  4.88,
+    "allHttp200":  true,
+    "allSuccess":  true
+}

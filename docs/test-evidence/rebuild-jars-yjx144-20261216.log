@@ -1,0 +1,174 @@
+﻿Command: mvn package -DskipTests
+Started: 2026-12-16 12:43:21
+Finished: 2026-12-16 12:43:28
+ExitCode: 0
+JavaHome: D:\jdk-17.0.12_windows-x64_bin\jdk-17.0.12
+
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] campus-venue-parent                                                [pom]
+[INFO] user-service                                                       [jar]
+[INFO] venue-service                                                      [jar]
+[INFO] reservation-service                                                [jar]
+[INFO] feedback-service                                                   [jar]
+[INFO] gateway-service                                                    [jar]
+[INFO] 
+[INFO] -------------------< com.campus:campus-venue-parent >-------------------
+[INFO] Building campus-venue-parent 1.0.0                                 [1/6]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] ----------------------< com.campus:user-service >-----------------------
+[INFO] Building user-service 1.0.0                                        [2/6]
+[INFO]   from user-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ user-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ user-service ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ user-service ---
+[INFO] skip non existing resourceDirectory D:\SpringBoot\ʵѵ\campus-venue-parent\user-service\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ user-service ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ user-service ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.3.0:jar (default-jar) @ user-service ---
+[INFO] 
+[INFO] --- spring-boot:3.2.4:repackage (repackage) @ user-service ---
+[INFO] Replacing main artifact D:\SpringBoot\ʵѵ\campus-venue-parent\user-service\target\user-service-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\SpringBoot\ʵѵ\campus-venue-parent\user-service\target\user-service-1.0.0.jar.original
+[INFO] 
+[INFO] ----------------------< com.campus:venue-service >----------------------
+[INFO] Building venue-service 1.0.0                                       [3/6]
+[INFO]   from venue-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ venue-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ venue-service ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ venue-service ---
+[INFO] skip non existing resourceDirectory D:\SpringBoot\ʵѵ\campus-venue-parent\venue-service\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ venue-service ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ venue-service ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.3.0:jar (default-jar) @ venue-service ---
+[INFO] 
+[INFO] --- spring-boot:3.2.4:repackage (repackage) @ venue-service ---
+[INFO] Replacing main artifact D:\SpringBoot\ʵѵ\campus-venue-parent\venue-service\target\venue-service-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\SpringBoot\ʵѵ\campus-venue-parent\venue-service\target\venue-service-1.0.0.jar.original
+[INFO] 
+[INFO] -------------------< com.campus:reservation-service >-------------------
+[INFO] Building reservation-service 1.0.0                                 [4/6]
+[INFO]   from reservation-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ reservation-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ reservation-service ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ reservation-service ---
+[INFO] skip non existing resourceDirectory D:\SpringBoot\ʵѵ\campus-venue-parent\reservation-service\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ reservation-service ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ reservation-service ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.3.0:jar (default-jar) @ reservation-service ---
+[INFO] Building jar: D:\SpringBoot\ʵѵ\campus-venue-parent\reservation-service\target\reservation-service-1.0.0.jar
+[INFO] 
+[INFO] --- spring-boot:3.2.4:repackage (repackage) @ reservation-service ---
+[INFO] Replacing main artifact D:\SpringBoot\ʵѵ\campus-venue-parent\reservation-service\target\reservation-service-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\SpringBoot\ʵѵ\campus-venue-parent\reservation-service\target\reservation-service-1.0.0.jar.original
+[INFO] 
+[INFO] --------------------< com.campus:feedback-service >---------------------
+[INFO] Building feedback-service 1.0.0                                    [5/6]
+[INFO]   from feedback-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ feedback-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ feedback-service ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ feedback-service ---
+[INFO] skip non existing resourceDirectory D:\SpringBoot\ʵѵ\campus-venue-parent\feedback-service\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ feedback-service ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ feedback-service ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.3.0:jar (default-jar) @ feedback-service ---
+[INFO] Building jar: D:\SpringBoot\ʵѵ\campus-venue-parent\feedback-service\target\feedback-service-1.0.0.jar
+[INFO] 
+[INFO] --- spring-boot:3.2.4:repackage (repackage) @ feedback-service ---
+[INFO] Replacing main artifact D:\SpringBoot\ʵѵ\campus-venue-parent\feedback-service\target\feedback-service-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\SpringBoot\ʵѵ\campus-venue-parent\feedback-service\target\feedback-service-1.0.0.jar.original
+[INFO] 
+[INFO] ---------------------< com.campus:gateway-service >---------------------
+[INFO] Building gateway-service 1.0.0                                     [6/6]
+[INFO]   from gateway-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ gateway-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ gateway-service ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ gateway-service ---
+[INFO] skip non existing resourceDirectory D:\SpringBoot\ʵѵ\campus-venue-parent\gateway-service\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ gateway-service ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ gateway-service ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.3.0:jar (default-jar) @ gateway-service ---
+[INFO] Building jar: D:\SpringBoot\ʵѵ\campus-venue-parent\gateway-service\target\gateway-service-1.0.0.jar
+[INFO] 
+[INFO] --- spring-boot:3.2.4:repackage (repackage) @ gateway-service ---
+[INFO] Replacing main artifact D:\SpringBoot\ʵѵ\campus-venue-parent\gateway-service\target\gateway-service-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\SpringBoot\ʵѵ\campus-venue-parent\gateway-service\target\gateway-service-1.0.0.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for campus-venue-parent 1.0.0:
+[INFO] 
+[INFO] campus-venue-parent ................................ SUCCESS [  0.000 s]
+[INFO] user-service ....................................... SUCCESS [  3.248 s]
+[INFO] venue-service ...................................... SUCCESS [  0.307 s]
+[INFO] reservation-service ................................ SUCCESS [  0.795 s]
+[INFO] feedback-service ................................... SUCCESS [  0.485 s]
+[INFO] gateway-service .................................... SUCCESS [  0.462 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.646 s
+[INFO] Finished at: 2026-12-16T12:43:28+08:00
+[INFO] ------------------------------------------------------------------------

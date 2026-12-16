@@ -1,0 +1,68 @@
+{
+    "runId":  "20261216125654",
+    "capturedAt":  "2026-12-16 12:58:15",
+    "environment":  "Windows 11 + JDK 17.0.12 + MySQL 8.0.34 isolated + Nacos 2.3.2 standalone + 5 running services",
+    "reservationId":  1,
+    "reservationResponse":  {
+                                "httpStatus":  200,
+                                "code":  200,
+                                "message":  "success",
+                                "data":  {
+                                             "id":  1,
+                                             "reservationNo":  "RSV2026121612575610470B20A8A",
+                                             "userId":  1,
+                                             "venueId":  3,
+                                             "venueName":  "集成测试报告厅-20261216125654",
+                                             "feeSnapshot":  188.50,
+                                             "startTime":  "2026-12-21T09:00:00",
+                                             "endTime":  "2026-12-21T11:00:00",
+                                             "participants":  20,
+                                             "status":  "COMPLETED",
+                                             "createTime":  "2026-12-16T12:57:56",
+                                             "updateTime":  "2026-12-16T12:57:56"
+                                         },
+                                "raw":  "{\"code\":200,\"message\":\"success\",\"data\":{\"id\":1,\"reservationNo\":\"RSV2026121612575610470B20A8A\",\"userId\":1,\"venueId\":3,\"venueName\":\"集成测试报告厅-20261216125654\",\"feeSnapshot\":188.50,\"startTime\":\"2026-12-21T09:00:00\",\"endTime\":\"2026-12-21T11:00:00\",\"participants\":20,\"status\":\"COMPLETED\",\"createTime\":\"2026-12-16T12:57:56\",\"updateTime\":\"2026-12-16T12:57:56\"}}"
+                            },
+    "statsOverviewResponse":  {
+                                  "httpStatus":  200,
+                                  "code":  200,
+                                  "message":  "success",
+                                  "data":  {
+                                               "totalReservations":  4,
+                                               "totalVenues":  6,
+                                               "checkinRate":  25.0,
+                                               "avgScore":  5.00
+                                           },
+                                  "raw":  "{\"code\":200,\"message\":\"success\",\"data\":{\"totalReservations\":4,\"totalVenues\":6,\"checkinRate\":25.0,\"avgScore\":5.00}}"
+                              },
+    "screenshots":  [
+                        {
+                            "file":  "reservation-service-swagger.png",
+                            "url":  "http://127.0.0.1:8083/swagger-ui/index.html",
+                            "note":  "reservation-service Swagger UI 真实页面",
+                            "capturedAt":  "2026-12-16 12:58:10",
+                            "size":  118708
+                        },
+                        {
+                            "file":  "feedback-service-swagger.png",
+                            "url":  "http://127.0.0.1:8084/swagger-ui/index.html",
+                            "note":  "feedback-service Swagger UI 真实页面",
+                            "capturedAt":  "2026-12-16 12:58:12",
+                            "size":  110847
+                        },
+                        {
+                            "file":  "gateway-reservation-response.png",
+                            "url":  "http://127.0.0.1:8080/api/reservations/1",
+                            "note":  "经 Gateway 查询已完成预约详情 reservationId=1 的真实 JSON 响应",
+                            "capturedAt":  "2026-12-16 12:58:13",
+                            "size":  11256
+                        },
+                        {
+                            "file":  "gateway-stats-overview-response.png",
+                            "url":  "http://127.0.0.1:8080/api/stats/overview",
+                            "note":  "经 Gateway 查询 ECharts 统计概览的真实 JSON 响应",
+                            "capturedAt":  "2026-12-16 12:58:14",
+                            "size":  8856
+                        }
+                    ]
+}

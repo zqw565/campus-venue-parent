@@ -1,0 +1,117 @@
+{
+    "executedAt":  "2026-12-16 12:48:54",
+    "runId":  "20261216124740",
+    "nacosVersion":  "2.3.2 standalone",
+    "groups":  {
+                   "zqw151":  [
+                                  "user-service",
+                                  "venue-service",
+                                  "gateway-service"
+                              ],
+                   "yjx144":  [
+                                  "reservation-service",
+                                  "feedback-service"
+                              ]
+               },
+    "registrationChecks":  [
+                               {
+                                   "name":  "Nacos 注册 user-service (zqw151)",
+                                   "passed":  true,
+                                   "detail":  "分组=zqw151, 健康实例数=1"
+                               },
+                               {
+                                   "name":  "Nacos 注册 venue-service (zqw151)",
+                                   "passed":  true,
+                                   "detail":  "分组=zqw151, 健康实例数=1"
+                               },
+                               {
+                                   "name":  "Nacos 注册 reservation-service (yjx144)",
+                                   "passed":  true,
+                                   "detail":  "分组=yjx144, 健康实例数=1"
+                               },
+                               {
+                                   "name":  "Nacos 注册 feedback-service (yjx144)",
+                                   "passed":  true,
+                                   "detail":  "分组=yjx144, 健康实例数=1"
+                               },
+                               {
+                                   "name":  "Nacos 注册 gateway-service (zqw151)",
+                                   "passed":  true,
+                                   "detail":  "分组=zqw151, 健康实例数=1"
+                               }
+                           ],
+    "registrationLogEvidence":  [
+                                    {
+                                        "service":  "feedback-service",
+                                        "group":  "yjx144",
+                                        "address":  "127.0.0.1:8084",
+                                        "log":  "feedback-service.out.log"
+                                    },
+                                    {
+                                        "service":  "gateway-service",
+                                        "group":  "zqw151",
+                                        "address":  "127.0.0.1:8080",
+                                        "log":  "gateway-service.out.log"
+                                    },
+                                    {
+                                        "service":  "reservation-service",
+                                        "group":  "yjx144",
+                                        "address":  "127.0.0.1:8083",
+                                        "log":  "reservation-service.out.log"
+                                    },
+                                    {
+                                        "service":  "user-service",
+                                        "group":  "zqw151",
+                                        "address":  "127.0.0.1:8081",
+                                        "log":  "user-service.out.log"
+                                    },
+                                    {
+                                        "service":  "venue-service",
+                                        "group":  "zqw151",
+                                        "address":  "127.0.0.1:8082",
+                                        "log":  "venue-service.out.log"
+                                    }
+                                ],
+    "crossGroupDiscovery":  {
+                                "reservationToUser":  {
+                                                          "verifiedBy":  "68/68 public integration checks",
+                                                          "targetGroup":  "zqw151"
+                                                      },
+                                "reservationToVenue":  {
+                                                           "verifiedBy":  "68/68 public integration checks",
+                                                           "targetGroup":  "zqw151"
+                                                       },
+                                "feedbackToReservation":  {
+                                                              "verifiedBy":  "68/68 public integration checks",
+                                                              "targetGroup":  "yjx144"
+                                                          },
+                                "feedbackToVenue":  {
+                                                        "verifiedBy":  "68/68 public integration checks",
+                                                        "targetGroup":  "zqw151"
+                                                    },
+                                "gatewayToA":  {
+                                                   "verifiedBy":  "user/venue API requests through gateway",
+                                                   "targetGroups":  [
+                                                                        "zqw151"
+                                                                    ]
+                                               },
+                                "gatewayToB":  {
+                                                   "verifiedBy":  "reservation/feedback/stats API requests through gateway",
+                                                   "targetGroups":  [
+                                                                        "yjx144"
+                                                                    ]
+                                               }
+                            },
+    "allNacosChecksPassed":  true,
+    "screenshot":  {
+                       "path":  "docs/test-evidence/public-integration-yjx144-20261216/nacos-services-yjx144-20261216.png",
+                       "bytes":  65845,
+                       "capturedAt":  "2026-12-16 12:48:53"
+                   },
+    "integrationResult":  {
+                              "path":  "docs/test-evidence/public-integration-yjx144-20261216/integration-results.json",
+                              "checkCount":  68,
+                              "passedCount":  68,
+                              "failedCount":  0
+                          }
+}

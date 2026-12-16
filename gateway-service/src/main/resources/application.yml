@@ -58,6 +58,10 @@ spring:
             allowCredentials: true
             maxAge: 3600
 
+nacos:
+  discovery:
+    groups: ${NACOS_DISCOVERY_GROUPS:zqw151,yjx144}
+
 management:
   endpoint:
     gateway:

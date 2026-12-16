@@ -1,0 +1,51 @@
+{
+    "executedAt":  "2026-12-16 12:58:15",
+    "executorRole":  "A",
+    "reviewRole":  "B",
+    "runId":  "20261216125654",
+    "mysqlVersion":  "8.0.34",
+    "isolatedMySqlPort":  3307,
+    "nacosVersion":  "2.3.2 standalone",
+    "nacosGroupsByService":  {
+                                 "user-service":  "zqw151",
+                                 "venue-service":  "zqw151",
+                                 "reservation-service":  "yjx144",
+                                 "feedback-service":  "yjx144",
+                                 "gateway-service":  "zqw151"
+                             },
+    "checkCount":  68,
+    "passedCount":  68,
+    "failedCount":  0,
+    "allPassed":  true,
+    "totalReviewed":  68,
+    "review":  {
+                   "allChecksPassed":  true,
+                   "nacosRegistrationChecks":  [
+                                                   {
+                                                       "name":  "Nacos 注册 user-service (zqw151)",
+                                                       "passed":  true,
+                                                       "detail":  "分组=zqw151, 健康实例数=1"
+                                                   },
+                                                   {
+                                                       "name":  "Nacos 注册 venue-service (zqw151)",
+                                                       "passed":  true,
+                                                       "detail":  "分组=zqw151, 健康实例数=1"
+                                                   },
+                                                   {
+                                                       "name":  "Nacos 注册 reservation-service (yjx144)",
+                                                       "passed":  true,
+                                                       "detail":  "分组=yjx144, 健康实例数=1"
+                                                   },
+                                                   {
+                                                       "name":  "Nacos 注册 feedback-service (yjx144)",
+                                                       "passed":  true,
+                                                       "detail":  "分组=yjx144, 健康实例数=1"
+                                                   },
+                                                   {
+                                                       "name":  "Nacos 注册 gateway-service (zqw151)",
+                                                       "passed":  true,
+                                                       "detail":  "分组=zqw151, 健康实例数=1"
+                                                   }
+                                               ]
+               }
+}

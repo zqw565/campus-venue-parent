@@ -20,7 +20,7 @@ spring:
         enabled: true
         ip: ${SERVICE_IP:127.0.0.1}
         namespace: ${NACOS_NAMESPACE:}
-        group: ${NACOS_GROUP:zqw151}
+        group: ${NACOS_GROUP:yjx144}
     openfeign:
       client:
         config:
@@ -56,6 +56,10 @@ reservation:
   expire-scan:
     fixed-delay-ms: 60000
     initial-delay-ms: 30000
+
+nacos:
+  discovery:
+    groups: ${NACOS_DISCOVERY_GROUPS:yjx144,zqw151}
 
 logging:
   level:

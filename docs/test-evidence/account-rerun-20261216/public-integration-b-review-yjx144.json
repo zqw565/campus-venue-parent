@@ -1,0 +1,114 @@
+{
+    "reviewedAt":  "2026-12-16 20:27:30",
+    "reviewerRole":  "B",
+    "reviewerAccount":  "yjx144",
+    "reviewedSource":  "docs/test-evidence/public-integration-yjx144-20261216/integration-results.json",
+    "sourceRunId":  "20261216124740",
+    "sourceExecutedAt":  "2026-12-16 12:48:54",
+    "executorRole":  "A",
+    "executorAccount":  "zqw565",
+    "checkCount":  68,
+    "passedCount":  68,
+    "failedCount":  0,
+    "allChecksPassed":  true,
+    "nacosGroupsByService":  {
+                                 "user-service":  "zqw151",
+                                 "venue-service":  "zqw151",
+                                 "reservation-service":  "yjx144",
+                                 "feedback-service":  "yjx144",
+                                 "gateway-service":  "zqw151"
+                             },
+    "representativeBChecks":  [
+                                  {
+                                      "name":  "创建预约并锁定场馆",
+                                      "passed":  true,
+                                      "detail":  "reservationId=1, fee=188.50"
+                                  },
+                                  {
+                                      "name":  "同场馆不能重复预约",
+                                      "passed":  true,
+                                      "detail":  "code=409, message=场馆当前状态为 LOCKED，不可预约"
+                                  },
+                                  {
+                                      "name":  "禁止预约自己发布场馆",
+                                      "passed":  true,
+                                      "detail":  "code=400, message=不能预约自己发布的场馆"
+                                  },
+                                  {
+                                      "name":  "信用分低于60禁止预约",
+                                      "passed":  true,
+                                      "detail":  "code=403, message=信用分不足60分，无法创建预约"
+                                  },
+                                  {
+                                      "name":  "管理员审核预约通过",
+                                      "passed":  true,
+                                      "detail":  "status=APPROVED"
+                                  },
+                                  {
+                                      "name":  "预约签到",
+                                      "passed":  true,
+                                      "detail":  "status=CHECKED_IN"
+                                  },
+                                  {
+                                      "name":  "完成预约并结束场馆",
+                                      "passed":  true,
+                                      "detail":  "status=COMPLETED"
+                                  },
+                                  {
+                                      "name":  "重复评价被拒绝",
+                                      "passed":  true,
+                                      "detail":  "code=409, message=该预约已评价，不能重复评价"
+                                  },
+                                  {
+                                      "name":  "场馆平均分统计",
+                                      "passed":  true,
+                                      "detail":  "averageScore=5.00, count=1"
+                                  },
+                                  {
+                                      "name":  "统计概览",
+                                      "passed":  true,
+                                      "detail":  "totalReservations=1, totalVenues=4, avgScore=5.00"
+                                  },
+                                  {
+                                      "name":  "预约趋势 ECharts JSON",
+                                      "passed":  true,
+                                      "detail":  "categories=7, values=7"
+                                  },
+                                  {
+                                      "name":  "评分分布 1~5",
+                                      "passed":  true,
+                                      "detail":  "categories=1分,2分,3分,4分,5分"
+                                  },
+                                  {
+                                      "name":  "统计快照写入",
+                                      "passed":  true,
+                                      "detail":  "venueCount=4"
+                                  },
+                                  {
+                                      "name":  "取消预约",
+                                      "passed":  true,
+                                      "detail":  "status=CANCELLED"
+                                  },
+                                  {
+                                      "name":  "未完成预约评价被拒绝（真实联调）",
+                                      "passed":  true,
+                                      "detail":  "code=409, message=仅已完成的预约可以评价"
+                                  },
+                                  {
+                                      "name":  "审核拒绝后场馆解锁恢复 AVAILABLE",
+                                      "passed":  true,
+                                      "detail":  "status=AVAILABLE"
+                                  },
+                                  {
+                                      "name":  "Spring @Scheduled 定时任务自动取消过期预约并解锁场馆",
+                                      "passed":  true,
+                                      "detail":  "reservationStatus=CANCELLED, venueStatus=AVAILABLE, waitSeconds=8"
+                                  },
+                                  {
+                                      "name":  "50并发场馆锁定仅一个成功并安全解锁",
+                                      "passed":  true,
+                                      "detail":  "successCount=1, winnerNo=CONC_20261216124740_1, unlock=True"
+                                  }
+                              ],
+    "reviewConclusion":  "公共68项联调结果有效，B模块相关预约、评价、统计、定时扫描与并发链路均通过复核；无需仅因账号分开重复执行公共68项。"
+}

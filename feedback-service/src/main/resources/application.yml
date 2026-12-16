@@ -20,7 +20,7 @@ spring:
         enabled: true
         ip: ${SERVICE_IP:127.0.0.1}
         namespace: ${NACOS_NAMESPACE:}
-        group: ${NACOS_GROUP:zqw151}
+        group: ${NACOS_GROUP:yjx144}
     openfeign:
       client:
         config:
@@ -37,6 +37,10 @@ mybatis-plus:
     banner: false
     db-config:
       id-type: auto
+
+nacos:
+  discovery:
+    groups: ${NACOS_DISCOVERY_GROUPS:yjx144,zqw151}
 
 springdoc:
   api-docs:

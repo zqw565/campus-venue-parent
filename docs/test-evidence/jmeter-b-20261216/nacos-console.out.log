@@ -1,0 +1,53 @@
+"nacos is starting with standalone"
+
+         ,--.
+       ,--.'|
+   ,--,:  : |                                           Nacos 2.3.2
+,`--.'`|  ' :                       ,---.               Running in stand alone mode, All function modules
+|   :  :  | |                      '   ,'\   .--.--.    Port: 8848
+:   |   \ | :  ,--.--.     ,---.  /   /   | /  /    '   Pid: 12744
+|   : '  '; | /       \   /     \.   ; ,. :|  :  /`./   Console: http://169.254.163.51:8848/nacos/index.html
+'   ' ;.    ;.--.  .-. | /    / ''   | |: :|  :  ;_
+|   | | \   | \__\/: . ..    ' / '   | .; : \  \    `.      https://nacos.io
+'   : |  ; .' ," .--.; |'   ; :__|   :    |  `----.   \
+|   | '`--'  /  /  ,.  |'   | '.'|\   \  /  /  /`--'  /
+'   : |     ;  :   .'   \   :    : `----'  '--'.     /
+;   |.'     |  ,     .-./\   \  /            `--'---'
+'---'        `--`---'     `----'
+
+2026-12-16 20:25:17,300 INFO Tomcat initialized with port(s): 8848 (http)
+
+2026-12-16 20:25:17,770 INFO Root WebApplicationContext: initialization completed in 2801 ms
+
+2026-12-16 20:25:21,565 INFO Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@7cfac39f, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@158ae284, org.springframework.security.web.context.SecurityContextPersistenceFilter@1319bc2a, org.springframework.security.web.header.HeaderWriterFilter@322ba549, org.springframework.security.web.csrf.CsrfFilter@f3560d4, org.springframework.security.web.authentication.logout.LogoutFilter@13c8ac77, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@42f85fa4, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@798dad3d, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@50eb4a2c, org.springframework.security.web.session.SessionManagementFilter@6a1ef65c, org.springframework.security.web.access.ExceptionTranslationFilter@a09303]
+
+2026-12-16 20:25:21,890 INFO Adding welcome page: class path resource [static/index.html]
+
+2026-12-16 20:25:22,289 INFO Exposing 1 endpoint(s) beneath base path '/actuator'
+
+2026-12-16 20:25:22,318 WARN You are asking Spring Security to ignore Ant [pattern='/**']. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+
+2026-12-16 20:25:22,319 INFO Will not secure Ant [pattern='/**']
+
+2026-12-16 20:25:22,319 WARN You are asking Spring Security to ignore Mvc [pattern='/prometheus']. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+
+2026-12-16 20:25:22,321 INFO Will not secure Mvc [pattern='/prometheus']
+
+2026-12-16 20:25:22,321 WARN You are asking Spring Security to ignore Mvc [pattern='/prometheus/namespaceId/{namespaceId}']. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+
+2026-12-16 20:25:22,321 INFO Will not secure Mvc [pattern='/prometheus/namespaceId/{namespaceId}']
+
+2026-12-16 20:25:22,321 WARN You are asking Spring Security to ignore Mvc [pattern='/prometheus/namespaceId/{namespaceId}/service/{service}']. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+
+2026-12-16 20:25:22,322 INFO Will not secure Mvc [pattern='/prometheus/namespaceId/{namespaceId}/service/{service}']
+
+2026-12-16 20:25:22,387 INFO Tomcat started on port(s): 8848 (http) with context path '/nacos'
+
+2026-12-16 20:25:22,404 INFO No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+
+2026-12-16 20:25:22,430 INFO Nacos started successfully in stand alone mode. use embedded storage
+
+2026-12-16 20:25:22,685 INFO Initializing Servlet 'dispatcherServlet'
+
+2026-12-16 20:25:22,686 INFO Completed initialization in 1 ms
+

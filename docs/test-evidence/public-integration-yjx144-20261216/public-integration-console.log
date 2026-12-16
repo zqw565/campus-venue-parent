@@ -1,0 +1,39 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261216124740
+Username: LAPTOP-V0DR033C\q
+RunAs User: LAPTOP-V0DR033C\q
+Configuration Name: 
+Machine: LAPTOP-V0DR033C (Microsoft Windows NT 10.0.22631.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\docs\test-tools\RunPublicIntegrationRerun.ps1 -ProjectRoot D:\SpringBoot\实训\campus-venue-parent
+Process ID: 40148
+PSVersion: 5.1.22621.6133
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.22621.6133
+BuildVersion: 10.0.22621.6133
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+PS>TerminatingError(Invoke-WebRequest): "无法连接到远程服务器"
+Waiting for @Scheduled expire scan (up to 100s) ...
+NACOS_SCREENSHOT_CAPTURED path=D:\SpringBoot\实训\campus-venue-parent\docs\test-evidence\public-integration-yjx144-20261216\nacos-services-yjx144-20261216.png
+INTEGRATION_SUCCESS checks=68 passed=68 result=D:\SpringBoot\实训\campus-venue-parent\docs\test-evidence\public-integration-yjx144-20261216\integration-results.json
+**********************
+Windows PowerShell transcript end
+End time: 20261216124854
+**********************

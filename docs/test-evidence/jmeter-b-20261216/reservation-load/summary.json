@@ -1,0 +1,18 @@
+{
+    "executedByAccount":  "yjx144",
+    "endpoint":  "GET /api/reservations?page=1\u0026size=10",
+    "script":  "D:\\SpringBoot\\实训\\campus-venue-parent\\docs\\jmeter\\reservation-load-test.jmx",
+    "jtl":  "D:\\SpringBoot\\实训\\campus-venue-parent\\docs\\test-evidence\\jmeter-b-20261216\\reservation-load\\reservation-load.jtl",
+    "htmlReport":  "D:\\SpringBoot\\实训\\campus-venue-parent\\docs\\test-evidence\\jmeter-b-20261216\\reservation-load\\html-report",
+    "samples":  100,
+    "errors":  0,
+    "errorRatePercent":  0,
+    "throughputPerSec":  20.57,
+    "averageMs":  12.77,
+    "minMs":  8,
+    "p95Ms":  17,
+    "maxMs":  45,
+    "durationSec":  4.86,
+    "allHttp200":  true,
+    "allSuccess":  true
+}
