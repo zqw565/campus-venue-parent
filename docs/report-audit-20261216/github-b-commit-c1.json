@@ -1,0 +1,13 @@
+{
+    "repository":  "zqw565/campus-venue-parent",
+    "branch":  "feature/yjx144-b-tests",
+    "baseBranch":  "main",
+    "baseSha":  "ff1400c19d80306aeadf8026b66427e7ca269119",
+    "commitSha":  "2af5b6037e78eb917a48928c2627121cdcc9798f",
+    "commitUrl":  "https://github.com/zqw565/campus-venue-parent/commit/2af5b6037e78eb917a48928c2627121cdcc9798f",
+    "author":  "yjx144",
+    "authorId":  369346751,
+    "fileCount":  111,
+    "message":  "test: add yjx144 B-module tests, JMeter evidence, and report",
+    "committedAt":  "2026-12-16T13:09:29Z"
+}

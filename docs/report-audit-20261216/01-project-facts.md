@@ -131,13 +131,15 @@
 
 - 仓库地址（既有文档记录）：`https://github.com/zqw565/campus-venue-parent`。
 - 既有报告记录的 main 分支提交：`24d428f`、`a9f5aa5`、`f61af1c`、`19c2aad`、`3df989c`。按用户确认，A 账号 `zqw565` 是此前提交与测试使用的账号，以上历史提交归 A。
-- B 账号为 `yjx144`；2026-12-16 B 模块单元测试、B JMeter 压测和公共联调复核证据已独立生成。B 账号提交后的 commit ID 仍待实际提交后填写，不得虚构。
-- 仍未发现两人独立分支、PR、合并冲突记录。
+- B 账号为 `yjx144`；2026-12-16 B 模块单元测试、B JMeter 压测和公共联调复核证据已独立生成。
+- B 账号 `yjx144` 已在分支 `feature/yjx144-b-tests` 实际提交：`2af5b6037e78eb917a48928c2627121cdcc9798f`（作者/提交者 GitHub 登录名均为 yjx144，父提交 `ff1400c19d80306aeadf8026b66427e7ca269119`）。
+- 提交 URL：`https://github.com/zqw565/campus-venue-parent/commit/2af5b6037e78eb917a48928c2627121cdcc9798f`；结构化记录：`docs/report-audit-20261216/github-b-commit-c1.json`。
+- PR 与合并操作尚未创建，待 A 审核。
 
 ## 9. 缺失或待人工确认
 
 - A/B 的真实姓名、学号、专业班级、指导教师（Git 账号已确认：A=`zqw565`，B=`yjx144`）。
-- B 账号 `yjx144` 实际提交后的 commit ID、个人分支、PR/合并记录。
+- B 分支 `feature/yjx144-b-tests` 的 PR 创建与合并决定（commit ID 已确认为 `2af5b60`）。
 - 公共 `gateway-service` 已确认按 A 主责、B 协作记录。
 - reservation/feedback 的 JMeter 已完成；无需再列为待补项。
 - 是否提交真实前端页面；当前项目未包含 Vue/Element Plus 前端。

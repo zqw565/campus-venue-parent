@@ -40,15 +40,23 @@ if ($me.login -ne $ExpectedAuthor) {
 $repoInfo = Invoke-GitHubJson -Method Get -Uri $api
 if (-not $repoInfo.permissions.push) { throw "Token account has no push permission on $Repo" }
 
-$base = Invoke-GitHubJson -Method Get -Uri "$api/branches/$BaseBranch"
-$baseSha = $base.commit.sha
-$baseTreeSha = $base.commit.commit.tree.sha
-
 $branchExists = $false
+$parentSha = $null
+$baseTreeSha = $null
 try {
     $existing = Invoke-GitHubJson -Method Get -Uri "$api/git/ref/heads/$Branch"
-    if ($existing.object.sha) { $branchExists = $true }
+    if ($existing.object.sha) {
+        $branchExists = $true
+        $parentSha = $existing.object.sha
+        $existingCommit = Invoke-GitHubJson -Method Get -Uri "$api/git/commits/$parentSha"
+        $baseTreeSha = $existingCommit.tree.sha
+    }
 } catch { }
+if (-not $branchExists) {
+    $base = Invoke-GitHubJson -Method Get -Uri "$api/branches/$BaseBranch"
+    $parentSha = $base.commit.sha
+    $baseTreeSha = $base.commit.commit.tree.sha
+}
 
 $paths = Get-Content -LiteralPath $FileListPath -Encoding UTF8 | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | ForEach-Object { $_.Trim() }
 $entries = New-Object System.Collections.ArrayList
@@ -79,7 +87,7 @@ $authorIdentity = @{
 $commitBody = @{
     message = $Message
     tree = $newTree.sha
-    parents = @($baseSha)
+    parents = @($parentSha)
     author = $authorIdentity
     committer = $authorIdentity
 }
@@ -96,7 +104,7 @@ $result = [ordered]@{
     repository = $Repo
     branch = $Branch
     baseBranch = $BaseBranch
-    baseSha = $baseSha
+    parentSha = $parentSha
     commitSha = $commit.sha
     commitUrl = "https://github.com/$Repo/commit/$($commit.sha)"
     author = $me.login

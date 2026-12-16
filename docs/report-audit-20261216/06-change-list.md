@@ -119,11 +119,12 @@
 - 模板样式：`styles.xml` 与模板一致，未破坏标题样式。
 - Word 属性：A=制作者 A，B=制作者 B，修改时间为2026-12-16。
 - 账号测试：A（zqw565）8/8，B（yjx144）10/10；B复核公共68/68；B预约JMeter平均12.77ms/P95 17ms/0错误，统计概览JMeter平均27.09ms/P95 34ms/0错误。
+- GitHub真实提交：B（yjx144）分支 `feature/yjx144-b-tests` 提交 `2af5b6037e78eb917a48928c2627121cdcc9798f`，作者/提交者均为 yjx144；提交内容111个文件，不含令牌和备份。
 
 ## 9. 仍需人工确认
 
 1. A、B 真实姓名、学号、专业班级、指导教师。
-2. B 账号 `yjx144` 实际提交后的 commit ID、个人分支、PR/合并记录；A 账号 `zqw565` 历史提交已按用户确认归 A。
+2. B 分支 `feature/yjx144-b-tests` 的 PR 创建与合并决定；B提交ID已确认为 `2af5b60`，A历史提交已按用户确认归 `zqw565`。
 3. 公共 `gateway-service` 已确认按“A主责、B协作”记录。
 4. reservation-service、feedback-service 的 JMeter 性能测试已完成，证据见 `docs/test-evidence/jmeter-b-20261216/`。
 5. 暂不补充真实前端页面；当前项目实际无 Vue/Element Plus 前端。

@@ -997,9 +997,9 @@ function Add-Chapter5([string]$author) {
         @("24", "24", "24", "0", "0")
     ) @(1700, 1700, 1700, 1700, 2271) 17
     if ($author -eq "A") {
-        Add-Paragraph "测试结论：禅道24项用例全部通过；A（zqw565）8项与B（yjx144）10项 JUnit 均独立重跑通过；公共68项端到端检查全部通过并由B复核；Nacos 混合分组下 user/venue/gateway 注册与跨组调用通过；B预约/统计JMeter均0错误。A负责的用户、场馆和公共基础设施未发现遗留缺陷。仍待补充项是真实姓名学号及B账号yjx144完成Git提交后的commit ID。"
+        Add-Paragraph "测试结论：禅道24项用例全部通过；A（zqw565）8项与B（yjx144）10项 JUnit 均独立重跑通过；公共68项端到端检查全部通过并由B复核；Nacos 混合分组下 user/venue/gateway 注册与跨组调用通过；B预约/统计JMeter均0错误。A负责的用户、场馆和公共基础设施未发现遗留缺陷。B账号yjx144实际提交为 2af5b6037e78eb917a48928c2627121cdcc9798f（feature/yjx144-b-tests）；仍待人工填写真实姓名学号。"
     } else {
-        Add-Paragraph "测试结论：禅道24项用例全部通过；B（yjx144）独立执行10项 JUnit、A（zqw565）独立执行8项 JUnit，均通过；公共68项端到端检查全部通过，B复核68/68；reservation/feedback 在 yjx144、Gateway 多分组发现正常；B（yjx144）独立执行预约分页与统计概览JMeter，均100请求、0错误，BUG-3回归通过。B负责的预约、评价统计未发现遗留缺陷；仍待补充真实姓名学号及B账号yjx144提交后的commit ID。"
+        Add-Paragraph "测试结论：禅道24项用例全部通过；B（yjx144）独立执行10项 JUnit、A（zqw565）独立执行8项 JUnit，均通过；公共68项端到端检查全部通过，B复核68/68；reservation/feedback 在 yjx144、Gateway 多分组发现正常；B（yjx144）独立执行预约分页与统计概览JMeter，均100请求、0错误，BUG-3回归通过。B负责的预约、评价统计未发现遗留缺陷。B账号yjx144实际提交为 2af5b6037e78eb917a48928c2627121cdcc9798f（feature/yjx144-b-tests）；仍待人工填写真实姓名学号。"
     }
 }
 
@@ -1041,15 +1041,16 @@ function Add-Chapter7([string]$author) {
     Add-Paragraph "分工说明：本项目按两人协作拆分，A、B 各有独立业务模块与独立测试；公共内容在两份报告中都保留，并明确主责/协作。真实姓名、学号未提供，标注待确认，不虚构成员信息。"
 
     Add-Heading "7.2 Git 版本管理与协作记录" 2 $true
-    Add-Paragraph "既有项目文档记录的 GitHub 仓库为 https://github.com/zqw565/campus-venue-parent ，默认分支 main。A 的账号为 zqw565，此前仓库提交与测试使用该账号；B 的账号为 yjx144，2026-12-16 独立完成 B 模块10项单元测试、B预约/统计JMeter压测并复核公共68项结果。当前尚未获得 yjx144 账号提交后的 commit ID，故不虚构 B 的提交记录；个人分支/PR/合并冲突记录仍待确认。"
+    Add-Paragraph "既有项目文档记录的 GitHub 仓库为 https://github.com/zqw565/campus-venue-parent ，默认分支 main。A 的账号为 zqw565，此前仓库提交与测试使用该账号；B 的账号为 yjx144，2026-12-16 独立完成 B 模块10项单元测试、B预约/统计JMeter压测并复核公共68项结果，并在新分支 feature/yjx144-b-tests 实际提交 2af5b6037e78eb917a48928c2627121cdcc9798f。当前未创建/合并 PR，等待 A 审核后决定是否合并 main。"
     Add-Table @("日期", "分支/提交 ID", "本人操作及内容", "证据或关联任务") @(
         @("2026-12-15", "main / 24d428f", "A（zqw565）历史提交：初始化 README", "https://github.com/zqw565/campus-venue-parent/commit/24d428f"),
         @("2026-12-15", "main / a9f5aa5", "A（zqw565）历史提交：上传微服务源码、配置、SQL与测试", "https://github.com/zqw565/campus-venue-parent/commit/a9f5aa5"),
         @("2026-12-15", "main / f61af1c", "A（zqw565）历史提交：提交报告、联调结果与JMeter证据", "https://github.com/zqw565/campus-venue-parent/commit/f61af1c"),
         @("2026-12-15", "main / 19c2aad", "A（zqw565）历史提交：扩充68项真实联调", "https://github.com/zqw565/campus-venue-parent/commit/19c2aad"),
-        @("2026-12-15", "main / 3df989c", "A（zqw565）历史提交：补充禅道测试与缺陷回归证据", "https://github.com/zqw565/campus-venue-parent/commit/3df989c")
+        @("2026-12-15", "main / 3df989c", "A（zqw565）历史提交：补充禅道测试与缺陷回归证据", "https://github.com/zqw565/campus-venue-parent/commit/3df989c"),
+        @("2026-12-16", "feature/yjx144-b-tests / 2af5b60", "B（yjx144）实际提交：B模块分组配置、B报告、单元测试/JMeter证据与审计材料", "https://github.com/zqw565/campus-venue-parent/commit/2af5b6037e78eb917a48928c2627121cdcc9798f")
     ) @(1300, 1800, 3800, 2171) 14
-    Add-Paragraph "账号与同步说明：A=zqw565，B=yjx144；以上为现有 main 历史。B（yjx144）新增的账号测试记录位于 docs/test-evidence/account-rerun-20261216/，B的JMeter证据位于 docs/test-evidence/jmeter-b-20261216/；B账号提交后的commit ID仍待补充。未发现两人独立分支、PR或合并冲突记录，报告不虚构这些事实。"
+    Add-Paragraph "账号与同步说明：A=zqw565，B=yjx144。现有 main 历史归 A；B 已在 feature/yjx144-b-tests 提交 2af5b60，包含 B 模块代码/配置、B 报告、10项单元测试证据、B复核记录、两项JMeter证据和审计材料；PR/合并冲突记录尚未创建，待 A 审核。分支/提交归属已由 GitHub API 核验，未虚构记录。"
 
     Add-Heading "7.3 本人工作量及成果核验" 2 $true
     if ($author -eq "A") {
@@ -1057,7 +1058,7 @@ function Add-Chapter7([string]$author) {
             @("用户服务（A主责，账号zqw565）", "user-service/src/main/java/com/campus/user；campus_user.sys_user", "UserServiceTest 4项；rerun-A-unit-zqw565.log；用户Swagger与Gateway用户响应截图", "已完成；姓名/学号待确认"),
             @("场馆服务（A主责）", "venue-service/src/main/java/com/campus/venue；VenueMapper 条件 UPDATE", "VenueServiceTest 4项；UT-A05~A08；50并发lock；venue Swagger/JMeter", "已完成"),
             @("Gateway与Nacos公共治理（A主责，B协作）", "gateway-service/.../config/MultiGroupReactiveDiscoveryConfiguration；RequestLogGlobalFilter；Gateway routes", "6条路由；zqw151/yjx144分组验证；公共68/68；图4-1-3、图4-2-3、图6-1", "已完成"),
-            @("公共联调与测试归档（A主执行，B辅助）", "docs/test-tools/RunPublicIntegrationRerun.ps1；public-integration-yjx144-20261216；a-runtime-screenshots-20261216", "A 8项+B 10项账号独立重跑；68/68联调及B复核记录；Nacos双分组证据；附录A真实截图", "已完成；B commit ID待提交后补充")
+            @("公共联调与测试归档（A主执行，B辅助）", "docs/test-tools/RunPublicIntegrationRerun.ps1；public-integration-yjx144-20261216；a-runtime-screenshots-20261216", "A 8项+B 10项账号独立重跑；68/68联调及B复核记录；Nacos双分组证据；附录A真实截图", "已完成；B提交2af5b60")
         ) @(2100, 3000, 2700, 1271) 14
         Add-Paragraph "A 的工作量集中在用户、场馆、Gateway公共治理与公共测试主执行。A 报告保留了 B 负责模块的数据库表、接口、公共测试和测试缺陷，以体现真实团队协作；B 的独立单元测试和业务实现不被写成 A 的个人原创成果。"
     } else {
@@ -1065,7 +1066,7 @@ function Add-Chapter7([string]$author) {
             @("预约服务（B主责，账号yjx144）", "reservation-service/src/main/java/com/campus/reservation；ReservationServiceImpl/ReservationExpireTask", "ReservationServiceTest 7项；rerun-B-unit-yjx144.log；预约JMeter 100请求0错误；68项联调预约闭环/补偿/过期扫描", "已完成；姓名/学号待确认"),
             @("评价统计服务（B主责，账号yjx144）", "feedback-service/src/main/java/com/campus/feedback；FeedbackMapper/StatSnapshotMapper/StatsServiceImpl", "FeedbackServiceTest 2项、StatsServiceTest 1项；rerun-B-unit-yjx144.log；统计JMeter 100请求0错误；BUG-3回归", "已完成"),
             @("B服务Nacos分组与公共测试协作（B主责配置，A协助验证）", "reservation/feedback 的 MultiGroupNacosDiscoveryConfiguration；application.yml yjx144", "yjx144注册与yjx144,zqw151多分组发现；B(yjx144)复核公共68/68；图4-1-1/4-2-1/4-1-2/4-2-2", "已完成"),
-            @("测试证据与文档协作（B独立测试，A主执行公共联调）", "docs/test-evidence/account-rerun-20261216；docs/test-evidence/jmeter-b-20261216；b-runtime-screenshots-20261216", "B 10项JUnit；B两项JMeter JTL/HTML/summary；68/68复核；预约/评价Swagger与Gateway响应截图", "已完成；yjx144提交后的commit ID待补充")
+            @("测试证据与文档协作（B独立测试，A主执行公共联调）", "docs/test-evidence/account-rerun-20261216；docs/test-evidence/jmeter-b-20261216；b-runtime-screenshots-20261216", "B 10项JUnit；B两项JMeter JTL/HTML压缩包/summary；68/68复核；预约/评价Swagger与Gateway响应截图", "已完成；提交2af5b60（feature/yjx144-b-tests）")
         ) @(2100, 3000, 2700, 1271) 14
         Add-Paragraph "B 的工作量集中在预约、评价统计、B服务分组适配和公共测试辅助复核。B 报告保留了 A 负责模块的数据库表、接口、公共测试和缺陷，以体现真实团队协作；A 的独立单元测试和业务实现不被写成 B 的个人原创成果。"
     }
@@ -1124,7 +1125,7 @@ function Add-TemplateAppendix([string]$author) {
         @("完整项目源码及配置", "前后端及 Maven 配置、脱敏配置样例（本项目无前端页面）", "■"),
         @("数据库脚本与运行说明", "初始化 SQL、样例数据、启动顺序", "■"),
         @("测试与缺陷记录", "JUnit、Postman/Swagger、JMeter、禅道成果", "■（18 JUnit；68联调；JMeter/禅道为真实历史记录）"),
-        @("Git 协作与个人证据", "仓库、分支、提交 ID、任务记录", "■（A=zqw565历史提交；B=yjx144独立测试/JMeter证据；B commit ID待提交后补充）")
+        @("Git 协作与个人证据", "仓库、分支、提交 ID、任务记录", "■（A=zqw565历史提交；B=yjx144提交2af5b60，分支feature/yjx144-b-tests）")
     ) @(2000, 4300, 2771) 15
     Add-Paragraph "建议提交目录或压缩包命名：学号_姓名_项目名称。具体提交形式和要求以任课教师通知为准。" $false $false
     Add-Paragraph "本人确认本报告独立撰写，个人贡献及运行测试记录真实，引用与复用已如实标注。" $false $false
